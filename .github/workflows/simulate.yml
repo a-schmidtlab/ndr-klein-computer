@@ -15,7 +15,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q         # otherwise the next step may ask for packages that no longer exist
       - uses: ghdl/setup-ghdl@v1
         with:
           version: 6.1.0
