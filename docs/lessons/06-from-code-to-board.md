@@ -63,6 +63,8 @@ A script finds rule violations. It does not find everything. This was found by r
 - a sensitive clock line on an unfortunate route,
 - a 5 V supply that was too narrow in one place.
 
+Later still, a [comparison with the published faults of other boards](../do-ai-designs-work.md#we-applied-this-to-our-own-board) brought up a voltage spike that everybody had overlooked.
+
 So review is a step of its own, preferably by somebody who did not design the thing. And there remains a list of [open points](../open-points.md) that no simulation can answer.
 
 ## Questions

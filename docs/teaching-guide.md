@@ -36,7 +36,7 @@ After the course, students can
 - **Install GHDL before the first session.** It is the most frequent obstacle. The simulations also run on GitHub: after a push, the page *Actions* of a fork shows the results.
 - **Computing time:** the interface simulation takes seconds. The whole computer takes one to several minutes, booting the original software about ten. Start it before the break.
 - **Solutions** to the ★ and ★★ exercises are on the exercise page, folded in. If you use exercises for grading, change the numbers.
-- **AI:** the design was made with an AI, and [the project story](project-story.md) says so openly. Good starting question for a discussion: what would you need to know in order to find a mistake in it?
+- **AI:** the design was made with an AI, and [the project story](project-story.md) says so openly. Good starting question for a discussion: what would you need to know in order to find a mistake in it? The page [Do AI-assisted hardware designs really work?](do-ai-designs-work.md) gives evidence, sources and predictions to argue about. A task for a seminar: find a ninth case that was really built.
 - **The repository contains real gaps.** The [open points](open-points.md) are not staged. They make good topics for a thesis.
 
 ## Licence for teaching

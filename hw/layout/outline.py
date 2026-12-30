@@ -16,6 +16,9 @@ PLANES_IN2 = [
     ("+1V0", 5, [(11.5, 34.2), (21.75, 34.2), (21.75, 26.45), (30.85, 26.45), (30.85, 35.55), (22.9, 35.55), (19.6, 38), (11.5, 38)]),
 ]
 
+# House brand, only with generate_layout.py --brand (see hw/README.md): footprint, x, y, seen from the component side, back side?
+BRAND = [("SL_Logo_Horizontal_20mm_ENIG", 87.6, 74.4, False), ("SL_BoardID_18mm", 86.8, 41.4, True)]
+
 # Net classes: input for the DRC, same values in router.cpp (clearance, width, via, drill in mm)
 CLASSES = {
     "Default":  dict(clearance=0.127, track=0.13, via=0.45, drill=0.3, nets=[]),

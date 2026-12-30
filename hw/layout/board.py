@@ -112,6 +112,33 @@ class Board:
         self.b.Add(t)
         return t
 
+    def brand(self, folder: Path):
+        """Place the logo footprints listed in outline.BRAND and keep the ground area out from under them."""
+        for i, (name, x, y, back) in enumerate(outline.BRAND, start=1):
+            fp = pcbnew.FootprintLoad(str(folder), name)
+            assert fp, f"Footprint {name} not found in {folder}"
+            fp.SetFPID(pcbnew.LIB_ID("", name))
+            fp.SetReference(f"LOGO{i}"); fp.Reference().SetVisible(False); fp.Value().SetVisible(False)
+            fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_EXCLUDE_FROM_BOM)
+            self.b.Add(fp)
+            if back:
+                fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            box = fp.GetBoundingBox(False)
+            fp.SetPosition(V(x, y) - (box.GetCenter() - fp.GetPosition()))
+            for t in fp.GraphicalItems():                       # smallest text the manufacturer prints reliably
+                if isinstance(t, pcbnew.PCB_TEXT) and t.IsVisible() and t.GetTextHeight() < MM(1.0):
+                    t.SetTextSize(V(1.0, 1.0)); t.SetTextThickness(MM(0.15))
+            box = fp.GetBoundingBox(False)
+            z = pcbnew.ZONE(self.b)
+            z.SetIsRuleArea(True); z.SetZoneName(f"logo{i}")
+            z.SetLayer(pcbnew.B_Cu if back else pcbnew.F_Cu)
+            z.SetDoNotAllowZoneFills(name.endswith("_ENIG")); z.SetDoNotAllowVias(True)
+            z.SetDoNotAllowTracks(name.endswith("_ENIG")); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+            o = z.Outline(); o.NewOutline()
+            for px, py in ((box.GetLeft(), box.GetTop()), (box.GetRight(), box.GetTop()), (box.GetRight(), box.GetBottom()), (box.GetLeft(), box.GetBottom())):
+                o.Append(px, py)
+            self.b.Add(z)
+
     # ------------------------------------------------------------------ copper
     def track(self, net: str, points, width: float, layer: str = "F"):
         """Track along the points; point = (x, y) or ("REF", "pin")."""

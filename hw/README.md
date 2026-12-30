@@ -66,6 +66,18 @@ The unbroken ground layer directly below the top is the most important decision 
 
 The routing is shared work. HDMI, USB, the regulators and the FPGA core supply were laid out by hand in [manual_tracks.py](layout/manual_tracks.py). All other nets were routed by our own autorouter, [router.cpp](layout/router.cpp). It lets nets cross at first and makes every contested spot more expensive, round by round, until no crossing is left. FPGA tools route in the same way.
 
+## Colours and logo
+
+The board is made with black solder mask, white silkscreen and gold-plated pads (ENIG). These are the colours of schmidtlab, where this project was designed. They are set in [fab.yaml](../spec/fab.yaml).
+
+The pictures show the edition with the schmidtlab logo. Because a logo is a trademark, the logo files are not in this repository, and `nkc.kicad_pcb` carries none. You can put your own mark in the same places:
+
+```bash
+python3 hw/layout/generate_layout.py --use-routing --out out/brand --brand path/to/your/kicad-package
+```
+
+The folder must contain a footprint library (`*.pretty`) and may contain a drawing sheet (`*.kicad_wks`). Names and positions of the footprints are listed under `BRAND` in [outline.py](layout/outline.py). A name ending in `_ENIG` means bare, gold-plated copper; the program keeps the ground area out from under it. All tracks stay as they are, and the DRC checks the result like any other board.
+
 ## What is where
 
 | Path | Content |
@@ -104,10 +116,13 @@ python3 checks/run_checks.py --mutate
 python3 hw/layout/placement_check.py
 python3 hw/layout/generate_layout.py --use-routing
 
-# 4. Look at it: 3D views in out/render
+# 4. Optional, needs ngspice: what happens when a USB cable is plugged in (known problem, see O13 in docs/open-points.md)
+python3 checks/usb_hotplug.py
+
+# 5. Look at it: 3D views in out/render
 python3 hw/scripts/render.py
 
-# 5. Bill of materials, then Gerber files, drill files and placement list in out/fabrication
+# 6. Bill of materials, then Gerber files, drill files and placement list in out/fabrication
 python3 hw/scripts/bom.py
 python3 hw/scripts/fabrication.py
 ```

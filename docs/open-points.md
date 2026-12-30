@@ -12,6 +12,8 @@ What we do not know yet. Numbers that are missing have been solved.
 | O10 | The rotation of 45 parts in the assembly file is assumed. | Look at the manufacturer's preview when uploading |
 | O11 | Dimension drawings of a few connectors are missing. The pads of the HDMI socket are 1.6 mm long instead of 2.6 mm. | Compare before ordering |
 | O12 | Does the manufacturer solder the metal tabs of the sockets? | Ask, otherwise solder by hand |
+| O13 | Plugging in a USB cable that already carries 5 V can lift the 5 V rail above 6.0 V, the limit of U101, U102 and U603. In [simulation](../checks/usb_hotplug.py) this happens in 160 of 486 combinations of cable, fuse and capacitors, with peaks up to 7.8 V. The protection diode D101 responds too late, at 6.4 V. | **Before ordering:** add a capacitor of 100 µF with 0.1 to 0.2 Ω series resistance at the 5 V input (then 28 or 12 combinations remain), or choose regulators with a higher limit. Until then connect the cable to the board first, then to the charger |
+| O14 | Ceramic capacitors lose capacitance under voltage. Is enough left at the regulators? | Compare the manufacturer's curves with the data sheet of the TLV62569 |
 
 ## Next steps
 

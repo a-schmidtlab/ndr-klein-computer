@@ -48,6 +48,7 @@ Afterwards: [twelve exercises](docs/exercises.md) from "be the assembler" to "bu
 
 - [History of the NDR-Klein-Computer](docs/history.md): a computer that came with a TV show
 - [Story of this project](docs/project-story.md): detours, dead ends, and the role of an AI
+- [Do AI-assisted hardware designs really work?](docs/do-ai-designs-work.md): the evidence so far, and our predictions
 
 ## How it works
 
@@ -81,5 +82,7 @@ Questions, corrections and new exercises are welcome, also from beginners. See [
 | `examples/` | [CC0](LICENSES/CC0-1.0.txt), do what you like |
 
 The original ROMs and books are protected by copyright and **not** part of this repository. The simulation uses the ROM images contained in avg67's repository. The picture of the Grundprogramm shows software by Rolf-Dieter Klein. Some connector footprints in `hw/lib/` were converted from the EasyEDA parts library.
+
+The name and logo of schmidtlab in the pictures are trademarks and not covered by these licences. The board files in this repository carry no logo, so you can have them made as they are.
 
 This is a hobby and teaching project. It is not connected with NDR, Rolf-Dieter Klein or any manufacturer mentioned here.

@@ -6,6 +6,7 @@
     python3 hw/layout/generate_layout.py --route          route the remaining nets with our own router, result in hw/layout/routing.txt (about half an hour)
     python3 hw/layout/generate_layout.py --use-routing    use the existing hw/layout/routing.txt
     python3 hw/layout/generate_layout.py --release        copy the result to hw/nkc.kicad_pcb
+    python3 hw/layout/generate_layout.py --brand FOLDER   put the logos from a KiCad package folder on the board (see hw/README.md); not with --release
     python3 hw/layout/generate_layout.py --images         one PNG per layer in the output directory
 
 DRC = design rules check: KiCad compares clearances, widths and drills with what the manufacturer can make.
@@ -38,7 +39,7 @@ HW = ROOT / "hw"
 ROUNDS = 200
 
 
-def write_project(target: Path):
+def write_project(target: Path, frame: Path | None = None):
     """nkc.kicad_pro with net classes; rules and severities are taken unchanged from hw/nkc.kicad_pro."""
     pro = json.loads((HW / "nkc.kicad_pro").read_text(encoding="utf-8"))
     classes, patterns = [], []
@@ -52,14 +53,18 @@ def write_project(target: Path):
         patterns += [{"netclass": name, "pattern": n} for n in k["nets"]]
     pro["net_settings"] = {"classes": classes, "meta": {"version": 5}, "net_colors": None, "netclass_assignments": None,
                            "netclass_patterns": patterns}
+    if frame:                                                  # drawing sheet of the house brand for schematic and board
+        for part in ("pcbnew", "schematic"):
+            pro.setdefault(part, {})["page_layout_descr_file"] = str(frame)
     target.write_text(json.dumps(pro, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def insert_stackup(file: Path):
     """Write the layer stackup from spec/fab.yaml into (setup ...); the Python interface cannot reach it."""
     fab = yaml.safe_load((ROOT / "spec" / "fab.yaml").read_text(encoding="utf-8"))
-    layers = ['(layer "F.SilkS" (type "Top Silk Screen") (color "White"))', '(layer "F.Paste" (type "Top Solder Paste"))',
-             '(layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01))']
+    mask, silk = fab["colours"]["solder_mask"], fab["colours"]["silkscreen"]
+    layers = [f'(layer "F.SilkS" (type "Top Silk Screen") (color "{silk}"))', '(layer "F.Paste" (type "Top Solder Paste"))',
+             f'(layer "F.Mask" (type "Top Solder Mask") (color "{mask}") (thickness 0.01))']
     n = 0
     for s in fab["stackup"]["layers"]:
         if s["type"] == "copper":
@@ -68,8 +73,8 @@ def insert_stackup(file: Path):
             n += 1
             layers.append(f'(layer "dielectric {n}" (type "{s["type"]}") (thickness {s["thickness"]}) (material "FR4") '
                          f'(epsilon_r {s["dk"]}) (loss_tangent 0.02))')
-    layers += ['(layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01))',
-              '(layer "B.Paste" (type "Bottom Solder Paste"))', '(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))',
+    layers += [f'(layer "B.Mask" (type "Bottom Solder Mask") (color "{mask}") (thickness 0.01))',
+              '(layer "B.Paste" (type "Bottom Solder Paste"))', f'(layer "B.SilkS" (type "Bottom Silk Screen") (color "{silk}"))',
               f'(copper_finish "{fab["finish"]}")', "(dielectric_constraints yes)"]
     text = file.read_text(encoding="utf-8")
     if "(stackup" not in text:
@@ -77,7 +82,7 @@ def insert_stackup(file: Path):
         file.write_text(text, encoding="utf-8")
 
 
-def build(target: Path, router: str = "") -> Path:
+def build(target: Path, router: str = "", brand: Path | None = None) -> Path:
     p = Board(ROOT / "out" / "netlist.xml")
     p.draw_outline()
     for ref, (x, y, rot) in PLACEMENT.items():
@@ -90,7 +95,9 @@ def build(target: Path, router: str = "") -> Path:
             raise SystemExit("  Router: no variant without conflicts; hw/layout/routing.txt stays unchanged")
     if router:
         autoroute.read_back(p)
-    silkscreen.draw(p)
+    silkscreen.draw(p, brand is not None)
+    if brand:
+        p.brand(next(brand.glob("*.pretty")))
     p.connect_gnd()
     rest = [r for r in p.fp if r not in p.placed]
     x, y = outline.WIDTH + 20, 0.0
@@ -99,7 +106,9 @@ def build(target: Path, router: str = "") -> Path:
         if y > 200:
             x, y = x + 20, 0.0
     print(f"  {len(p.placed)} parts placed, {len(rest)} not placed" + (f": {' '.join(rest[:40])}" if rest else ""))
-    tb = p.b.GetTitleBlock(); tb.SetTitle("NKC Single-Board Computer"); tb.SetRevision("0.1")
+    # the board identification of the house brand prints title, revision and date: keep them short enough for its width
+    tb = p.b.GetTitleBlock(); tb.SetTitle("NKC-SBC" if brand else "NKC Single-Board Computer")
+    tb.SetRevision("0.1"); tb.SetDate("2026-12"); tb.SetCompany("schmidtlab")
     target.mkdir(parents=True, exist_ok=True)
     file = target / "nkc.kicad_pcb"
     for f in HW.glob("*.kicad_sch"):
@@ -108,7 +117,7 @@ def build(target: Path, router: str = "") -> Path:
         t = (HW / f).read_text(encoding="utf-8").replace("${KIPRJMOD}", str(HW))
         (target / f).write_text(t, encoding="utf-8")
     shutil.copy(HERE / "nkc.kicad_dru", target / "nkc.kicad_dru")
-    write_project(target / "nkc.kicad_pro")
+    write_project(target / "nkc.kicad_pro", next(brand.glob("*.kicad_wks"), None) if brand else None)
     pcbnew.SaveBoard(str(file), p.b, True)
     insert_stackup(file)
     return file
@@ -125,6 +134,7 @@ def gnd_vias(file: Path, pitch: float = 4.0, spacing: float = 2.5):
     They tie the ground areas together. Call it after filling; fill again afterwards."""
     b = pcbnew.LoadBoard(str(file))
     gnd = b.FindNet("GND")
+    logos = [f.GetBoundingBox(False) for f in b.GetFootprints() if f.GetReference().startswith("LOGO")]
     zones = {}
     for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.B_Cu):
         s = pcbnew.SHAPE_POLY_SET()
@@ -146,7 +156,7 @@ def gnd_vias(file: Path, pitch: float = 4.0, spacing: float = 2.5):
         for k in range(int(outline.HEIGHT / pitch)):
             for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
                 o = V(pitch * (i + 0.5) + dx, pitch * (k + 0.5) + dy)
-                if not smd.Collide(o) and all(s.Collide(o) for s in zones.values()) and all((o - d).EuclideanNorm() >= MM(spacing) for d in existing):
+                if not smd.Collide(o) and not any(q.GetInflated(MM(1.3)).Contains(o) for q in logos) and all(s.Collide(o) for s in zones.values()) and all((o - d).EuclideanNorm() >= MM(spacing) for d in existing):
                     v = pcbnew.PCB_VIA(b)
                     v.SetPosition(o); v.SetWidth(MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(gnd); b.Add(v)
                     existing.append(o); new += 1
@@ -194,9 +204,12 @@ def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--out", default="out/layout"); a.add_argument("--route", action="store_true"); a.add_argument("--use-routing", action="store_true")
     a.add_argument("--release", action="store_true"); a.add_argument("--images", action="store_true")
+    a.add_argument("--brand", type=Path, metavar="FOLDER")
     o = a.parse_args()
+    if o.brand and o.release:
+        a.error("--release writes the public board, which carries no logo; do not combine it with --brand")
     target = (ROOT / o.out).resolve()
-    file = build(target, "new" if o.route else "saved" if o.use_routing else "")
+    file = build(target, "new" if o.route else "saved" if o.use_routing else "", o.brand and o.brand.resolve())
     fill_zones(file)
     if o.route or o.use_routing:
         gnd_vias(file)

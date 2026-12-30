@@ -38,13 +38,19 @@ def fetch_models(file: Path) -> Path:
     return store
 
 
+def opaque_black(file: Path):
+    """KiCad draws black solder mask so thin that the copper shines through brown. Real black mask hides it almost completely."""
+    file.write_text(file.read_text(encoding="utf-8").replace('(color "Black")', '(color "#0A0B0DF0")'), encoding="utf-8")
+
+
 source = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "hw/nkc.kicad_pcb").resolve()
 target = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "out/render").resolve()
 target.mkdir(parents=True, exist_ok=True)
 file = target / "render.kicad_pcb"
 shutil.copy(source, file)
 models = fetch_models(file)
-runs = {name: subprocess.Popen(["kicad-cli", "pcb", "render", "-o", str(target / f"board-{name}.png"), "--quality", "basic", "--background", "opaque",
+opaque_black(file)
+runs = {name: subprocess.Popen(["kicad-cli", "pcb", "render", "-o", str(target / f"board-{name}.png"), "--use-board-stackup-colors", "--quality", "basic", "--background", "opaque",
                                   "-w", "1700", "-h", "1500", "-D", f"KICAD10_3DMODEL_DIR={models}", "-D", f"KIPRJMOD={ROOT / 'hw'}", *args, str(file)],
                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
           for name, args in (("top", ["--side", "top"]), ("bottom", ["--side", "bottom"]),

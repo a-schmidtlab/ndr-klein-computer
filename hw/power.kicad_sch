@@ -8,6 +8,7 @@
 		(title "Power supply")
 		(date "2026-12-30")
 		(rev "0.1")
+		(company "schmidtlab")
 		(comment 1 "Design, never built")
 		(comment 2 "Source: hw/gen/")
 	)

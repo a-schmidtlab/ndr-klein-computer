@@ -38,7 +38,7 @@ SHEETS = [
     ("sheet_ioe", "ioe", "I/O ports 30h and 31h"),
 ]
 
-TITLE_BLOCK = {"title": "NKC Single-Board Computer", "company": "", "rev": "0.1", "date": "2026-12-30",
+TITLE_BLOCK = {"title": "NKC Single-Board Computer", "company": "schmidtlab", "rev": "0.1", "date": "2026-12-30",
               "comment1": "Design, never built", "comment2": "Source: hw/gen/", "comment3": "", "comment4": ""}
 
 FP_LIBS = {"nkc": HW / "lib" / "nkc.pretty"}

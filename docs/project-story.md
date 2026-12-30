@@ -39,6 +39,22 @@ You may find that impressive or worrying. For learning, two things matter:
 - **The result needs checking all the more.** An AI makes mistakes, and it makes them in confident sentences. That is why there is so much emphasis here on data sheet pages, tests, and tests of the tests. Do not believe a claim in this repository because it is written there. Run it.
 - **Reading is not understanding.** An AI can hand you a finished bus interface. It cannot hand you the moment when you see in the waveform *why* the clock stops there. That is what the [exercises](exercises.md) are for.
 
+## Will it really work?
+
+Designs like this one have become easy to produce, and few of them are ever built. This one has not been built either. So the honest answer is: **we do not know yet**.
+
+We looked for evidence elsewhere and found eight AI-assisted designs that exist as real hardware. Seven of them work, from a small processor to a Linux computer. That proves it is possible. It does not give a success rate, because failures are rarely published. And one of the seven, a thermometer that had run for weeks, still had one major and 14 minor faults when an engineer examined it closely.
+
+Then we searched our own board for the faults that others had reported, and found one: plugging in a USB cable that already carries 5 V can push our supply above what the voltage regulators tolerate. Fifteen rule checks, 21 injected faults and a review had all missed it, because nobody had asked.
+
+Three lessons for this project:
+
+- **A passed check answers only the question it asks.** Errors survive where the design and its test share the same mistaken idea. With an AI that writes both, this danger is particularly great.
+- **The scale matters.** On a scale from 0 (files exist) to 5 (several units, independently examined) we are at level 2: it works in simulation.
+- **Say it beforehand.** We have written down five predictions about the first real board, with percentages. One of them says that it will probably need a repair.
+
+The full analysis with method, sources and predictions: **[Do AI-assisted hardware designs really work?](do-ai-designs-work.md)**
+
 ## Where it stands
 
 | Part | State |

@@ -8,6 +8,7 @@ layer_count: 4
 thickness_mm: 1.6
 copper: {outer_oz: 1, inner_oz: 0.5}
 finish: ENIG                                     # flat pads, needed for QFN packages with 0.4 mm pitch
+colours: {solder_mask: Black, silkscreen: White} # with the gold of ENIG these are the colours of schmidtlab; black needs wider mask webs, see below
 
 stackup:
   name: JLC04161H-3313
