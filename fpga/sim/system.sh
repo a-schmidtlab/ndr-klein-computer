@@ -29,12 +29,14 @@ sed 's/>=100ns/>=100 ns/' $V/GDP936X/vhdl/rtl/gdp_video.vhd > "$B/gdp_video.vhd"
 python3 fpga/sim/shorten_grund.py $V/../Z80/software/flomon/grund_rom.vhd "$B/grund_rom.vhd"
 O="--std=08 -frelaxed -fsynopsys -Wno-hide -Wno-library -Wno-shared -Wno-specs -Wno-runtime-error --workdir=$B/lib"
 rm -f "$B"/lib/*.cf
+# GHDL with the mcode backend keeps the compiled design in memory and has no option for a program file
+if ghdl --version | grep -q mcode; then make_tb() { ghdl -m $O "$2"; }; else make_tb() { ghdl -m $O -o "$1" "$2"; }; fi
 ghdl -i $O $V/t80/T80_Pack.vhd $V/t80/T80_ALU.vhd $V/t80/T80_MCode.vhd $V/t80/T80_Reg.vhd $V/t80/T80.vhd "$B/T80a_model.vhd" \
   "$B/sdram_core.vhd" "$B/gdp_video.vhd" "$B/grund_rom.vhd" fpga/sim/gowin_models.vhd $DESIGN fpga/sim/z80_board.vhd fpga/sim/tb_system.vhd fpga/sim/tb_wait_time.vhd
 rm -f "$B/tb" "$B/tb_wait_time"
-ghdl -m $O -o "$B/tb" tb_system > "$B/build.txt" 2>&1 || { cat "$B/build.txt"; exit 1; }
-ghdl -m $O -o "$B/tb_wait_time" tb_wait_time >> "$B/build.txt" 2>&1 || { cat "$B/build.txt"; exit 1; }
-# GHDL with the mcode backend writes no program; a small script takes its place
+make_tb "$B/tb" tb_system > "$B/build.txt" 2>&1 || { cat "$B/build.txt"; exit 1; }
+make_tb "$B/tb_wait_time" tb_wait_time >> "$B/build.txt" 2>&1 || { cat "$B/build.txt"; exit 1; }
+# With mcode a small script takes the place of the program
 for n in tb:tb_system tb_wait_time:tb_wait_time; do
   [ -x "$B/${n%:*}" ] || { printf '#!/bin/sh\nexec ghdl -r %s %s "$@"\n' "$O" "${n#*:}" > "$B/${n%:*}"; chmod +x "$B/${n%:*}"; }
 done
@@ -51,7 +53,7 @@ build)      # also as VHDL-93, in case Gowin EDA is not set to VHDL-2008
   mkdir -p "$B/lib93"; rm -f "$B"/lib93/*.cf
   O="--std=93c -frelaxed -fsynopsys -fexplicit -Wno-hide -Wno-library -Wno-runtime-error --workdir=$B/lib93"
   ghdl -i $O "$B/sdram_core.vhd" "$B/gdp_video.vhd" "$B/grund_rom.vhd" fpga/sim/gowin_models.vhd $DESIGN
-  ghdl -m $O -o "$B/lib93/top" nkc_gowin_top > "$B/build93.txt" 2>&1
+  make_tb "$B/lib93/top" nkc_gowin_top > "$B/build93.txt" 2>&1
   echo "also elaborated as VHDL-93" ;;
 wait)
   rm -f "$B"/wait_*.txt

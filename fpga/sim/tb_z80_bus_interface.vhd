@@ -14,7 +14,7 @@ entity tb_z80_bus_interface is
     TIMING     : integer := 1;           -- see z80_board.vhd
     SHIFTER_NS : integer := 10;          -- delay of the level shifters including pins
     WAIT_MAX   : integer := 40;          -- longest wait time of the memory in cycles of 25 ns
-    ROM_FILE   : string  := "rom.txt");
+    ROM_FILE   : string  := "out/sim/rom.txt");
 end entity;
 
 architecture sim of tb_z80_bus_interface is

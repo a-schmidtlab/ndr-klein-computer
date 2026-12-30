@@ -8,23 +8,23 @@ permissions:
   contents: read
 jobs:
   simulate:
+    name: ${{ matrix.test }} (${{ matrix.backend }})
     strategy:
       fail-fast: false
-      matrix:
+      matrix:                           # every combination gets a machine of its own
         backend: [llvm, mcode]          # two ways GHDL can work; students may have either
+        test:
+          - interface.sh all            # bus interface, 27 runs
+          - interface.sh mutants        # bus interface with 17 faults built in on purpose
+          - system.sh test              # whole computer with the test program
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update -q         # otherwise the next step may ask for packages that no longer exist
+      - run: sudo apt-get update -q     # otherwise the next step may ask for packages that no longer exist
       - uses: ghdl/setup-ghdl@v1
         with:
           version: 6.1.0
           backend: ${{ matrix.backend }}
       - run: sh tools/fetch_external.sh
-      - name: Bus interface, 27 runs
-        run: sh fpga/sim/interface.sh
-      - name: Bus interface, built-in faults
-        run: sh fpga/sim/interface.sh mutants
-      - name: Whole computer with test program
-        run: sh fpga/sim/system.sh test
+      - run: sh fpga/sim/${{ matrix.test }}
