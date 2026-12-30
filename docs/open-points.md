@@ -15,6 +15,16 @@ What we do not know yet. Numbers that are missing have been solved.
 | O13 | Plugging in a USB cable that already carries 5 V makes the voltage ring up to nearly 8 V. The electronic fuse U103 keeps this away from the board: in [simulation](../checks/usb_hotplug.py) the 5 V rail stays below 5.7 V, and 6.0 V are allowed. But its reaction time is stated only as a typical value, and for a short circuit only. Up to twice that time all is well; at three times, 4 of 972 combinations slightly exceed the limit. | Measure with an oscilloscope on the first board: plug in and wiggle a USB-A-to-C cable on a live charger |
 | O15 | Plugging in a USB keyboard while the computer is running charges the capacitors in the keyboard. A rough simulation shows the 5 V rail dropping to 4.8 V (keyboard with 1 µF) or 4.2 V (10 µF) for some microseconds. An NMOS Z80 needs 4.75 V. | Plug in the keyboard before switching on. Measure on the first board; if necessary add a larger capacitor at the keyboard socket |
 
+## State on 30 December 2026
+
+The work pauses here. Everything that can be done without hardware up to this point is finished:
+
+- **Schematic and board**, revision 0.1: 17 of 17 rules passed, 26 of 26 injected faults found, no DRC errors. The last changes were the electronic fuse at the USB input (O13) and larger capacitors at the inputs of the voltage regulators.
+- **FPGA design**: passes all simulations, which also run on GitHub after every push.
+- **Not done**: nothing has been ordered, built or measured.
+
+To continue, take the next steps below. Before an order, O10, O11 and O12 have to be settled with the manufacturer's preview and drawings. O13 and O15 are measurements on the first board. All commands for generating the production data again are in [hw/README.md](../hw/README.md#run-it-yourself).
+
 ## Next steps
 
 1. Get a Tang Nano 20K and a Z80.

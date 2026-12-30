@@ -64,4 +64,4 @@ The full analysis with method, sources and predictions: **[Do AI-assisted hardwa
 | Schematic and board | finished, all checks passed; never manufactured |
 | Real hardware | nothing yet |
 
-The next step is a breadboard with a real Z80. Rolf-Dieter Klein's viewers of 1984 would have been further at this point: they would have soldered something. [Open points](open-points.md) lists what is still unknown.
+The work pauses here since 30 December 2026. The next step is a breadboard with a real Z80. Rolf-Dieter Klein's viewers of 1984 would have been further at this point: they would have soldered something. [Open points](open-points.md) lists what is still unknown.
