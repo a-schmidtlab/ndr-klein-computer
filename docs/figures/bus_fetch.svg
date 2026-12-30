@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1810" height="505" viewBox="0 0 1810 505" font-family="DejaVu Sans, Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<text x="15" y="28" font-size="17" font-weight="bold" fill="#222">Instruction fetch from ROM at 4 MHz: the clock runs through</text>
+<line x1="320.5" y1="62" x2="320.5" y2="460" stroke="#ddd"/>
+<text x="501.8" y="78" text-anchor="middle" font-weight="bold" fill="#222">T1</text>
+<line x1="683.0" y1="62" x2="683.0" y2="460" stroke="#ddd"/>
+<text x="864.2" y="78" text-anchor="middle" font-weight="bold" fill="#222">T2</text>
+<line x1="1045.5" y1="62" x2="1045.5" y2="460" stroke="#ddd"/>
+<text x="1226.8" y="78" text-anchor="middle" font-weight="bold" fill="#222">T3</text>
+<line x1="1408.0" y1="62" x2="1408.0" y2="460" stroke="#ddd"/>
+<text x="1589.2" y="78" text-anchor="middle" font-weight="bold" fill="#222">T4</text>
+<line x1="1770.5" y1="62" x2="1770.5" y2="460" stroke="#ddd"/>
+<text x="178" y="116" text-anchor="end" fill="#222">Z80 clock</text>
+<polyline points="190.0,122 320.5,122 320.5,100 501.8,100 501.8,122 683.0,122 683.0,100 864.2,100 864.2,122 1045.5,122 1045.5,100 1226.8,100 1226.8,122 1408.0,122 1408.0,100 1589.2,100 1589.2,122 1770.5,122 1770.5,100 1785.0,100" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="162" text-anchor="end" fill="#222">A0–A15 at the Z80</text>
+<polygon points="190.0,157.0 193.0,146 433.5,146 436.5,157.0 433.5,168 193.0,168" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="313.2" y="162" text-anchor="middle" fill="#222">7FEEh</text>
+<polygon points="436.5,157.0 439.5,146 1158.5,146 1161.5,157.0 1158.5,168 439.5,168" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="799.0" y="162" text-anchor="middle" fill="#222">0177h</text>
+<polygon points="1161.5,157.0 1164.5,146 1782.0,146 1785.0,157.0 1782.0,168 1164.5,168" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1473.2" y="162" text-anchor="middle" fill="#222">0015h</text>
+<text x="178" y="208" text-anchor="end" fill="#222">/MREQ</text>
+<polyline points="190.0,192 588.8,192 588.8,214 1132.5,214 1132.5,192 1313.8,192 1313.8,214 1676.2,214 1676.2,192 1785.0,192" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="254" text-anchor="end" fill="#222">/RD</text>
+<polyline points="190.0,238 603.2,238 603.2,260 1147.0,260 1147.0,238 1785.0,238" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="300" text-anchor="end" fill="#222">shifter A8–A15 on</text>
+<polyline points="190.0,284 342.2,284 342.2,306 487.2,306 487.2,284 559.8,284 559.8,306 704.8,306 704.8,284 1284.8,284 1284.8,306 1429.8,306 1429.8,284 1785.0,284" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="346" text-anchor="end" fill="#222">shifter A0–A7 on</text>
+<polyline points="190.0,352 378.5,352 378.5,330 451.0,330 451.0,352 596.0,352 596.0,330 668.5,330 668.5,352 1321.0,352 1321.0,330 1393.5,330 1393.5,352 1785.0,352" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="392" text-anchor="end" fill="#222">8 shared FPGA pins</text>
+<polygon points="190.0,387.0 193.0,376 353.8,376 356.8,387.0 353.8,398 193.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="273.4" y="392" text-anchor="middle" fill="#222">7Fh</text>
+<line x1="356.8" y1="387.0" x2="393.0" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="393.0,387.0 396.0,376 448.0,376 451.0,387.0 448.0,398 396.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="422.0" y="392" text-anchor="middle" fill="#222">EEh</text>
+<polygon points="451.0,387.0 454.0,376 462.5,376 465.5,387.0 462.5,398 454.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<line x1="465.5" y1="387.0" x2="501.8" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="501.8,387.0 504.8,376 571.2,376 574.2,387.0 571.2,398 504.8,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="538.0" y="392" text-anchor="middle" fill="#222">01h</text>
+<line x1="574.2" y1="387.0" x2="610.5" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="610.5,387.0 613.5,376 680.0,376 683.0,387.0 680.0,398 613.5,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="646.8" y="392" text-anchor="middle" fill="#222">77h</text>
+<line x1="683.0" y1="387.0" x2="719.2" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="719.2,387.0 722.2,376 1173.0,376 1176.0,387.0 1173.0,398 722.2,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="947.6" y="392" text-anchor="middle" fill="#222">01h</text>
+<polygon points="1176.0,387.0 1179.0,376 1296.2,376 1299.2,387.0 1296.2,398 1179.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1237.6" y="392" text-anchor="middle" fill="#222">00h</text>
+<line x1="1299.2" y1="387.0" x2="1335.5" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="1335.5,387.0 1338.5,376 1405.0,376 1408.0,387.0 1405.0,398 1338.5,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1371.8" y="392" text-anchor="middle" fill="#222">15h</text>
+<line x1="1408.0" y1="387.0" x2="1444.2" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="1444.2,387.0 1447.2,376 1782.0,376 1785.0,387.0 1782.0,398 1447.2,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1614.6" y="392" text-anchor="middle" fill="#222">00h</text>
+<text x="178" y="438" text-anchor="end" fill="#222">D0–D7 at the Z80</text>
+<polygon points="190.0,433.0 193.0,422 419.0,422 422.0,433.0 419.0,444 193.0,444" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="306.0" y="438" text-anchor="middle" fill="#222">9Fh</text>
+<line x1="422.0" y1="433.0" x2="755.5" y2="433.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="755.5,433.0 758.5,422 788.8,422 791.8,433.0 788.8,444 758.5,444" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="773.6" y="438" text-anchor="middle" fill="#222">FFh</text>
+<polygon points="791.8,433.0 794.8,422 1173.0,422 1176.0,433.0 1173.0,444 794.8,444" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="983.9" y="438" text-anchor="middle" fill="#222">79h</text>
+<line x1="1176.0" y1="433.0" x2="1785.0" y2="433.0" stroke="#999" stroke-width="1.6"/>
+<line x1="190" y1="493" x2="335.0" y2="493" stroke="#222" stroke-width="2"/>
+<text x="343.0" y="497" fill="#222">100 ns</text></svg>

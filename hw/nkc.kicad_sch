@@ -1,0 +1,342 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "afed95c6-7ac6-5448-ba0b-d20fc4720485")
+	(paper "A3")
+	(title_block
+		(title "NKC Single-Board Computer")
+		(date "2026-12-30")
+		(rev "0.1")
+		(comment 1 "Design, never built")
+		(comment 2 "Source: hw/gen/")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 110)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2b0074c1-5ed5-5edd-bf78-1131f1a2996e")
+		(property "Sheetname" "USB to PC: programming and serial"
+			(at 30 109.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 30 150.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 150 110)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2cf53b33-5ae1-5c82-86cf-6eb5a31abb66")
+		(property "Sheetname" "USB keyboard and mouse"
+			(at 150 109.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "keyboard.kicad_sch"
+			(at 150 150.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 270 110)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4ac9cf20-10f3-54cc-a21d-8705685ae909")
+		(property "Sheetname" "HDMI, SD card, audio"
+			(at 270 109.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "video.kicad_sch"
+			(at 270 150.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 270 40)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6366216b-1c65-54f2-9293-22c9b26dd624")
+		(property "Sheetname" "FPGA"
+			(at 270 39.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fpga.kicad_sch"
+			(at 270 80.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 180)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8cdca6c8-2dd2-5a76-8633-785827d5f72c")
+		(property "Sheetname" "I/O ports 30h and 31h"
+			(at 30 179.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ioe.kicad_sch"
+			(at 30 220.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 40)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a1e907da-132a-5058-8394-6874eac36349")
+		(property "Sheetname" "Power supply"
+			(at 30 39.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30 80.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 150 40)
+		(size 90 40)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d4ba9fb7-7106-5c04-9790-369c097d1fca")
+		(property "Sheetname" "Z80 and level shifters"
+			(at 150 39.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cpu.kicad_sch"
+			(at 150 80.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nkc"
+				(path "/afed95c6-7ac6-5448-ba0b-d20fc4720485"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

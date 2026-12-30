@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2056" height="505" viewBox="0 0 2056 505" font-family="DejaVu Sans, Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
+<text x="15" y="28" font-size="17" font-weight="bold" fill="#222">Read from SDRAM at 4 MHz: the FPGA holds the clock until the data are there</text>
+<line x1="320.5" y1="62" x2="320.5" y2="460" stroke="#ddd"/>
+<text x="501.8" y="78" text-anchor="middle" font-weight="bold" fill="#222">T1</text>
+<line x1="683.0" y1="62" x2="683.0" y2="460" stroke="#ddd"/>
+<text x="1118.0" y="78" text-anchor="middle" font-weight="bold" fill="#222">T2</text>
+<line x1="1553.0" y1="62" x2="1553.0" y2="460" stroke="#ddd"/>
+<text x="1734.2" y="78" text-anchor="middle" font-weight="bold" fill="#222">T3</text>
+<line x1="1915.5" y1="62" x2="1915.5" y2="460" stroke="#ddd"/>
+<text x="1973.5" y="78" text-anchor="middle" font-weight="bold" fill="#222">T1</text>
+<rect x="1045.5" y="84" width="507.5" height="376" fill="#fde9d9" opacity="0.7"/>
+<text x="1299.2" y="478" text-anchor="middle" fill="#b5480f">clock held 350 ns</text>
+<text x="178" y="116" text-anchor="end" fill="#222">Z80 clock</text>
+<polyline points="190.0,122 320.5,122 320.5,100 501.8,100 501.8,122 683.0,122 683.0,100 864.2,100 864.2,122 1553.0,122 1553.0,100 1734.2,100 1734.2,122 1915.5,122 1915.5,100 2031.5,100" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="162" text-anchor="end" fill="#222">A0–A15 at the Z80</text>
+<polygon points="190.0,157.0 193.0,146 433.5,146 436.5,157.0 433.5,168 193.0,168" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="313.2" y="162" text-anchor="middle" fill="#222">0009h</text>
+<polygon points="436.5,157.0 439.5,146 2028.5,146 2031.5,157.0 2028.5,168 439.5,168" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1234.0" y="162" text-anchor="middle" fill="#222">7FEEh</text>
+<polygon points="2031.5,157.0 2031.5,146 2031.5,146 2031.5,157.0 2031.5,168 2031.5,168" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="178" y="208" text-anchor="end" fill="#222">/MREQ</text>
+<polyline points="190.0,214 226.2,214 226.2,192 588.8,192 588.8,214 1821.2,214 1821.2,192 2031.5,192" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="254" text-anchor="end" fill="#222">/RD</text>
+<polyline points="190.0,238 603.2,238 603.2,260 1835.8,260 1835.8,238 2031.5,238" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="300" text-anchor="end" fill="#222">shifter A8–A15 on</text>
+<polyline points="190.0,284 342.2,284 342.2,306 487.2,306 487.2,284 559.8,284 559.8,306 704.8,306 704.8,284 1973.5,284 1973.5,306 2031.5,306" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="346" text-anchor="end" fill="#222">shifter A0–A7 on</text>
+<polyline points="190.0,352 378.5,352 378.5,330 451.0,330 451.0,352 596.0,352 596.0,330 668.5,330 668.5,352 2009.8,352 2009.8,330 2031.5,330" fill="none" stroke="#1f5f9e" stroke-width="2"/>
+<text x="178" y="392" text-anchor="end" fill="#222">8 shared FPGA pins</text>
+<polygon points="190.0,387.0 193.0,376 353.8,376 356.8,387.0 353.8,398 193.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="273.4" y="392" text-anchor="middle" fill="#222">00h</text>
+<line x1="356.8" y1="387.0" x2="393.0" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="393.0,387.0 396.0,376 448.0,376 451.0,387.0 448.0,398 396.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="422.0" y="392" text-anchor="middle" fill="#222">09h</text>
+<polygon points="451.0,387.0 454.0,376 462.5,376 465.5,387.0 462.5,398 454.0,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<line x1="465.5" y1="387.0" x2="501.8" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="501.8,387.0 504.8,376 571.2,376 574.2,387.0 571.2,398 504.8,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="538.0" y="392" text-anchor="middle" fill="#222">7Fh</text>
+<line x1="574.2" y1="387.0" x2="610.5" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="610.5,387.0 613.5,376 680.0,376 683.0,387.0 680.0,398 613.5,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="646.8" y="392" text-anchor="middle" fill="#222">EEh</text>
+<line x1="683.0" y1="387.0" x2="719.2" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="719.2,387.0 722.2,376 1985.0,376 1988.0,387.0 1985.0,398 722.2,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1353.6" y="392" text-anchor="middle" fill="#222">7Fh</text>
+<line x1="1988.0" y1="387.0" x2="2024.2" y2="387.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="2024.2,387.0 2027.2,376 2028.5,376 2031.5,387.0 2028.5,398 2027.2,398" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="178" y="438" text-anchor="end" fill="#222">D0–D7 at the Z80</text>
+<line x1="190.0" y1="433.0" x2="755.5" y2="433.0" stroke="#999" stroke-width="1.6"/>
+<polygon points="755.5,433.0 758.5,422 788.8,422 791.8,433.0 788.8,444 758.5,444" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="773.6" y="438" text-anchor="middle" fill="#222">FFh</text>
+<polygon points="791.8,433.0 794.8,422 1441.2,422 1444.2,433.0 1441.2,444 794.8,444" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1118.0" y="438" text-anchor="middle" fill="#222">D1h</text>
+<polygon points="1444.2,433.0 1447.2,422 1861.8,422 1864.8,433.0 1861.8,444 1447.2,444" fill="#e6f1fb" stroke="#1f5f9e" stroke-width="1.6"/>
+<text x="1654.5" y="438" text-anchor="middle" fill="#222">34h</text>
+<line x1="1864.8" y1="433.0" x2="2031.5" y2="433.0" stroke="#999" stroke-width="1.6"/>
+<line x1="190" y1="493" x2="335.0" y2="493" stroke="#222" stroke-width="2"/>
+<text x="343.0" y="497" fill="#222">100 ns</text></svg>

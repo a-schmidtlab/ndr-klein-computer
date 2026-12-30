@@ -1,0 +1,349 @@
+# Passive parts, each checked against the JLCPCB parts stock (python3 hw/gen/catalog.py verify hw/gen/passives.yaml, 29 Dec 2026).
+- key: R0603 0R
+  kind: R
+  value: '0'
+  size: '0603'
+  mpn: 0603WAF0000T5E
+  lcsc: C21189
+  stock: 17375102
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 0Ω 100mW 75V Thick Film Resistor ±1% 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 33R
+  kind: R
+  value: '33'
+  size: '0603'
+  mpn: 0603WAF330JT5E
+  lcsc: C23140
+  stock: 3622186
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 33Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 1k
+  kind: R
+  value: 1k
+  size: '0603'
+  mpn: 0603WAF1001T5E
+  lcsc: C21190
+  stock: 29092878
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 4k7
+  kind: R
+  value: 4.7k
+  size: '0603'
+  mpn: 0603WAF4701T5E
+  lcsc: C23162
+  stock: 19938092
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 5k1
+  kind: R
+  value: 5.1k
+  size: '0603'
+  mpn: 0603WAF5101T5E
+  lcsc: C23186
+  stock: 11412998
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 5.1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 10k
+  kind: R
+  value: 10k
+  size: '0603'
+  mpn: 0603WAF1002T5E
+  lcsc: C25804
+  stock: 50998495
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 100k
+  kind: R
+  value: 100k
+  size: '0603'
+  mpn: 0603WAF1003T5E
+  lcsc: C25803
+  stock: 14774096
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: C0603 100n 50V
+  kind: C
+  value: 100n
+  size: '0603'
+  mpn: CC0603KRX7R9BB104
+  lcsc: C14663
+  stock: 43903458
+  basic: true
+  package: '0603'
+  temperature: -55…125
+  description: 100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+  verified: true
+- key: C0603 1u 50V
+  kind: C
+  value: 1u
+  size: '0603'
+  mpn: CL10A105KB8NNNC
+  lcsc: C15849
+  stock: 11273883
+  basic: true
+  package: '0603'
+  temperature: -55…85
+  description: 1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+  verified: true
+- key: C0603 10u 10V
+  kind: C
+  value: 10u
+  size: '0603'
+  mpn: CL10A106KP8NNNC
+  lcsc: C19702
+  stock: 7620091
+  basic: true
+  package: '0603'
+  temperature: -55…85
+  description: 10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+  verified: true
+- key: C0805 22u 25V
+  kind: C
+  value: 22u
+  size: 0805
+  mpn: CL21A226MAQNNNE
+  lcsc: C45783
+  stock: 3519782
+  basic: true
+  package: 0805
+  temperature: -55…85
+  description: 22uF 25V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+  verified: true
+- key: LED0603 red
+  kind: LED
+  value: LED red
+  size: '0603'
+  mpn: KT-0603R
+  lcsc: C2286
+  stock: 8825631
+  basic: true
+  package: '0603'
+  temperature: -40…85
+  description: -40℃~+85℃ 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS
+  verified: true
+- key: R0603 22R
+  kind: R
+  value: '22'
+  size: '0603'
+  mpn: 0603WAF220JT5E
+  verified: true
+  lcsc: C23345
+  stock: 5434047
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 22Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 27R
+  kind: R
+  value: '27'
+  size: '0603'
+  mpn: 0603WAF270JT5E
+  verified: true
+  lcsc: C25190
+  stock: 472281
+  basic: false
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 27Ω 75V Thick Film Resistor ±1% ±200ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 120R
+  kind: R
+  value: '120'
+  size: '0603'
+  mpn: 0603WAF1200T5E
+  verified: true
+  lcsc: C22787
+  stock: 2957719
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 120Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 330R
+  kind: R
+  value: '330'
+  size: '0603'
+  mpn: 0603WAF3300T5E
+  verified: true
+  lcsc: C23138
+  stock: 3487314
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 330Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0402 499R
+  kind: R
+  value: '499'
+  size: '0402'
+  mpn: 0402WGF4990TCE
+  verified: true
+  lcsc: C4125
+  stock: 448878
+  basic: false
+  package: '0402'
+  temperature: -55…155
+  description: -55℃~+155℃ 62.5mW 499Ω 50V Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS
+- key: R0603 2k2
+  kind: R
+  value: 2.2k
+  size: '0603'
+  mpn: 0603WAF2201T5E
+  verified: true
+  lcsc: C4190
+  stock: 3826657
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 2.2kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 3k3
+  kind: R
+  value: 3.3k
+  size: '0603'
+  mpn: 0603WAF3301T5E
+  verified: true
+  lcsc: C22978
+  stock: 3837687
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 3.3kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 12k
+  kind: R
+  value: 12k
+  size: '0603'
+  mpn: 0603WAF1202T5E
+  verified: true
+  lcsc: C22790
+  stock: 1269610
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 12kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 15k
+  kind: R
+  value: 15k
+  size: '0603'
+  mpn: 0603WAF1502T5E
+  verified: true
+  lcsc: C22809
+  stock: 2581967
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 15kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 22k
+  kind: R
+  value: 22k
+  size: '0603'
+  mpn: 0603WAF2202T5E
+  verified: true
+  lcsc: C31850
+  stock: 2615986
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 22kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 68k
+  kind: R
+  value: 68k
+  size: '0603'
+  mpn: 0603WAF6802T5E
+  verified: true
+  lcsc: C23231
+  stock: 660625
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 68kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: C0402 100n 16V
+  kind: C
+  value: 100n
+  size: '0402'
+  mpn: CL05B104KO5NNNC
+  verified: true
+  lcsc: C1525
+  stock: 39739133
+  basic: true
+  package: '0402'
+  temperature: -55…125
+  description: 100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+- key: C0603 4u7 16V
+  kind: C
+  value: 4.7u
+  size: '0603'
+  mpn: CL10A475KO8NNNC
+  verified: true
+  lcsc: C19666
+  stock: 3454040
+  basic: true
+  package: '0603'
+  temperature: -55…85
+  description: 16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+- key: C0603 4n7 50V
+  kind: C
+  value: 4.7n
+  size: '0603'
+  mpn: CL10B472KB8NNNC
+  verified: true
+  lcsc: C1621
+  stock: 108492
+  basic: false
+  package: '0603'
+  temperature: -55…125
+  description: 4.7nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+- key: C0603 15p 50V
+  kind: C
+  value: 15p
+  size: '0603'
+  mpn: CL10C150JB8NNNC
+  verified: true
+  lcsc: C1644
+  stock: 1072066
+  basic: true
+  package: '0603'
+  temperature: -55…125
+  description: 15pF 50V C0G ±5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+- key: FB0603 120R 2A
+  kind: FB
+  value: 120R
+  size: '0603'
+  mpn: BLM18PG121SN1D
+  verified: true
+  lcsc: C14709
+  stock: 2859166
+  basic: true
+  package: '0603'
+  temperature: -55…125
+  description: -55℃~+125℃ 1 120Ω@100MHz 2A 50mΩ ±25% 0603 Ferrite Beads ROHS
+- key: LED0603 green
+  kind: LED
+  value: LED green
+  size: '0603'
+  mpn: XL-1608SYGC-06
+  verified: true
+  lcsc: C965805
+  stock: 723827
+  basic: false
+  package: '0603'
+  temperature: -40…85
+  description: -40℃~+85℃ 120° 2.2V 25mA 55mW 570nm~575nm 575nm 60mcd Discrete Diode Top-mount Water Clear Yellow Green 0603 LED Indication - Discrete ROHS

@@ -1,0 +1,97 @@
+; SPDX-License-Identifier: CC0-1.0
+; Hello from 1984: text and lines on the graphics processor of the NKC.
+; Run it on the simulated computer and look at out/system/screen.png:
+;     sh fpga/sim/system.sh program examples/hello.mac
+;
+; The computer has no text mode and no frame buffer that the Z80 could write to. The Z80 sends commands to the
+; graphics processor (GDP) at ports 70h-7Fh, and the GDP draws. The screen has 512 x 256 points, origin at the bottom left.
+; A program may be up to 1024 bytes long and starts at address 0. RAM: 6000h-7FFFh and from 8000h.
+
+gdp	equ	70h		; write: command, read: status (bit 2 = 1: ready for the next command)
+ctrl	equ	71h		; bit 0: pen down, bit 1: pen (1) or eraser (0)
+csize	equ	73h		; character size, high digit: width, low digit: height
+deltax	equ	75h		; size of a line in x and y
+deltay	equ	77h
+xhigh	equ	78h		; position, 12 bits in two registers
+xlow	equ	79h
+yhigh	equ	7ah
+ylow	equ	7bh
+page	equ	60h		; which of the four screen pages is shown and written
+done	equ	0feh		; exists only in the simulation: 0A5h ends the run
+
+	org	0
+	ld	sp,7ff0h	; a stack is needed for CALL
+	xor	a
+	out	(page),a
+	ld	a,7		; command 7: clear screen, reset all registers of the GDP
+	call	command
+	call	wait
+	ld	a,3		; pen down, draw. Must come after command 7, which lifts the pen
+	out	(ctrl),a
+
+; two fans of lines, one from each lower corner
+	ld	b,0		; b = height at the far end of the line
+fan:	ld	hl,0		; left corner: x = 0
+	ld	c,11h		; command 11h: line to the right and up
+	call	ray
+	ld	hl,511		; right corner: x = 511
+	ld	c,13h		; command 13h: line to the left and up
+	call	ray
+	ld	a,b
+	add	a,12
+	ld	b,a
+	cp	200
+	jr	c,fan		; as long as the height is below 200
+
+; text
+	call	wait
+	xor	a
+	out	(xhigh),a
+	out	(yhigh),a
+	ld	a,76
+	out	(xlow),a
+	ld	a,222
+	out	(ylow),a
+	ld	a,43h		; 4 times as wide, 3 times as high
+	out	(csize),a
+	ld	hl,text
+next:	ld	a,(hl)
+	or	a		; a zero byte ends the text
+	jr	z,finish
+	call	command		; a character code is a command, too
+	inc	hl
+	jr	next
+
+finish:	call	wait
+	ld	a,0a5h
+	out	(done),a
+	halt
+
+ray:	call	wait		; line from HL,0 with command C, 255 points wide and B points high
+	ld	a,h
+	out	(xhigh),a
+	ld	a,l
+	out	(xlow),a
+	xor	a
+	out	(yhigh),a
+	out	(ylow),a
+	ld	a,255
+	out	(deltax),a
+	ld	a,b
+	out	(deltay),a
+	ld	a,c
+	jr	command
+
+wait:	push	af		; wait until the GDP is ready
+w1:	in	a,(gdp)
+	and	4
+	jr	z,w1
+	pop	af
+	ret
+
+command: call	wait		; send the command in A
+	out	(gdp),a
+	ret
+
+text:	db	'HELLO FROM 1984',0
+	end

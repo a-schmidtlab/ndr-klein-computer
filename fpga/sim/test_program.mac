@@ -1,0 +1,181 @@
+; SPDX-License-Identifier: GPL-3.0-only
+; Test program for the Z80 bus interface, used alone (interface.sh) and in the whole design (system.sh).
+; It reports its result at port 0FEh: 0A5h = passed, anything else = number of the test that failed.
+;
+; Ports: 0C8h bank register, 079h a register inside the FPGA (x position of the graphics),
+;        030h a register outside the FPGA, 0F4h request an interrupt (0C1h: timer with overflow and enable set)
+;        and clear it (0). Port 0FEh exists only in the simulation.
+; Assemble and look at the bytes: python3 tools/z80asm.py fpga/sim/test_program.mac --list
+bank	equ	0c8h
+	org	0
+	di
+	ld	sp,7ff0h
+	im	1
+	jp	start
+	org	38h
+	push	af
+	xor	a
+	out	(0f4h),a	; clear the request
+	ld	a,(6100h)
+	inc	a
+	ld	(6100h),a
+	pop	af
+	ei
+	reti
+	org	80h
+start:	xor	a
+	ld	(6100h),a
+; 1: boot RAM, stack, 16-bit accesses
+	ld	hl,1234h
+	push	hl
+	pop	de
+	ld	a,d
+	cp	12h
+	ld	b,1
+	jp	nz,fail
+	ld	a,e
+	cp	34h
+	jp	nz,fail
+; 2: all 16 banks above 8000h, different address lines
+	ld	c,0
+b1:	ld	a,c
+	out	(bank),a
+	call	pattern
+	ld	(8000h),a
+	inc	a
+	ld	(8001h),a
+	inc	a
+	ld	(0a5a5h),a
+	inc	a
+	ld	(0ff80h),a
+	inc	c
+	ld	a,c
+	cp	16
+	jr	nz,b1
+	ld	c,0
+b2:	ld	a,c
+	out	(bank),a
+	call	pattern
+	ld	hl,8000h
+	ld	b,2
+	cp	(hl)
+	jp	nz,fail
+	inc	a
+	ld	hl,8001h
+	cp	(hl)
+	jp	nz,fail
+	inc	a
+	ld	hl,0a5a5h
+	cp	(hl)
+	jp	nz,fail
+	inc	a
+	ld	hl,0ff80h
+	cp	(hl)
+	jp	nz,fail
+	inc	c
+	ld	a,c
+	cp	16
+	jr	nz,b2
+; 3: block instructions, read-modify-write
+	xor	a
+	out	(bank),a
+	ld	hl,tab
+	ld	de,9000h
+	ld	bc,16
+	ldir
+	ld	hl,tab
+	ld	de,9000h
+	ld	c,16
+b3:	ld	a,(de)
+	cp	(hl)
+	ld	b,3
+	jp	nz,fail
+	inc	hl
+	inc	de
+	dec	c
+	jr	nz,b3
+	ld	hl,9003h
+	set	7,(hl)
+	inc	(hl)
+	ld	a,(hl)
+	cp	88h+1
+	jp	nz,fail
+; 4: read the bank register, ports inside and outside the FPGA
+	ld	a,5
+	out	(bank),a
+	in	a,(bank)
+	cp	5
+	ld	b,4
+	jp	nz,fail
+	xor	a
+	out	(bank),a
+	ld	a,3ch
+	out	(79h),a
+	ld	a,0c3h
+	out	(30h),a
+	in	a,(79h)
+	cp	3ch
+	jp	nz,fail
+	in	a,(30h)
+	cp	0c3h
+	jp	nz,fail
+	in	a,(44h)		; nobody answers here: the pull-ups give FFh
+	inc	a
+	jp	nz,fail
+; 5: hide the boot ROM; for that the program must run above 8000h, in bank 3
+	ld	a,3
+	out	(bank),a
+	ld	hl,upper
+	ld	de,8100h
+	ld	bc,upend-upper
+	ldir
+	call	8100h
+	ld	b,5
+	cp	77h
+	jp	nz,fail
+; 6: Interrupts
+	ei
+	ld	c,3
+b6:	ld	a,0c1h
+	out	(0f4h),a
+	nop
+	nop
+	nop
+	dec	c
+	jr	nz,b6
+	di
+	ld	a,(6100h)
+	cp	3
+	ld	b,6
+	jp	nz,fail
+	ld	a,0a5h
+	out	(0feh),a
+	halt
+fail:	ld	a,b
+	out	(0feh),a
+	halt
+pattern:	ld	a,c		; a different value for each bank
+	rlca
+	rlca
+	rlca
+	xor	c
+	xor	5ah
+	ret
+upper:	ld	a,83h
+	out	(bank),a
+	ld	a,77h
+	ld	(0010h),a
+	xor	a
+	ld	a,(0010h)
+	ld	b,a
+	ld	a,3
+	out	(bank),a
+	ld	a,(0010h)	; ROM again
+	cp	b
+	ld	a,b
+	ret	nz
+	xor	a
+	ret
+upend:
+tab:	db	01h,02h,04h,08h,10h,20h,40h,80h,0feh,0fdh,0fbh,0f7h,0efh,0dfh,0bfh,7fh
+	end

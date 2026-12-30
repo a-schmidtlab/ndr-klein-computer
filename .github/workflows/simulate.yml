@@ -1,0 +1,29 @@
+# Runs the simulations on a fresh machine: proof that they do not depend on somebody's own PC.
+name: Simulation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulate:
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [llvm, mcode]          # two ways GHDL can work; students may have either
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ghdl/setup-ghdl@v1
+        with:
+          version: 6.1.0
+          backend: ${{ matrix.backend }}
+      - run: sh tools/fetch_external.sh
+      - name: Bus interface, 27 runs
+        run: sh fpga/sim/interface.sh
+      - name: Bus interface, built-in faults
+        run: sh fpga/sim/interface.sh mutants
+      - name: Whole computer with test program
+        run: sh fpga/sim/system.sh test

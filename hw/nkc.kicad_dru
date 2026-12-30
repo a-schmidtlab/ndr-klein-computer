@@ -1,0 +1,4 @@
+(version 1)
+# Through-hole pads on ground are tied to In1 with at least two spokes; on the outer layers one is enough.
+(rule ground_outer_top (layer "F.Cu") (condition "A.NetName == 'GND'") (constraint min_resolved_spokes 1))
+(rule ground_outer_bottom (layer "B.Cu") (condition "A.NetName == 'GND'") (constraint min_resolved_spokes 1))

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "nkc")(type "KiCad")(uri "${KIPRJMOD}/lib/nkc.pretty")(options "")(descr "Project footprints (hw/lib/footprints.py)"))
+)

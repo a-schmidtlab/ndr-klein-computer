@@ -1,0 +1,20 @@
+# Third-party sources, fetched by tools/fetch_external.sh
+external/
+# Private collection of copyrighted books, ROMs and web pages: local only
+archiv/
+doku/
+ref/
+
+# Generated and machine-specific
+out/
+__pycache__/
+.pytest_cache/
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+hw/lib/nkc.3dshapes/
+
+# Possible credentials
+.env
+*.env

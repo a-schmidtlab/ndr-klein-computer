@@ -1,0 +1,60 @@
+# Manufacturing rules and layer stackup for JLCPCB, 4 layers, 1.6 mm (as published in December 2026).
+# Each value has the limit of the manufacturer with its source, and the design value with some reserve; the layout uses the design value.
+#   [CAP] https://jlcpcb.com/capabilities/pcb-capabilities   [IMP] https://jlcpcb.com/impedance
+#   [IMG] https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator
+
+manufacturer: JLCPCB
+layer_count: 4
+thickness_mm: 1.6
+copper: {outer_oz: 1, inner_oz: 0.5}
+finish: ENIG                                     # flat pads, needed for QFN packages with 0.4 mm pitch
+
+stackup:
+  name: JLC04161H-3313
+  source: "[IMP]; 3313 replaces 2313, same thickness and Dk [IMG]"
+  layers:                                        # from top to bottom; thickness in mm; dk = relative permittivity
+    - {name: F.Cu,      type: copper,  thickness: 0.035}
+    - {name: prepreg1,  type: prepreg, thickness: 0.0994, material: "3313", dk: 4.1}
+    - {name: In1.Cu,    type: copper,  thickness: 0.0152, function: GND}
+    - {name: core,      type: core,    thickness: 1.265,  dk: 4.6}
+    - {name: In2.Cu,    type: copper,  thickness: 0.0152, function: supply}
+    - {name: prepreg2,  type: prepreg, thickness: 0.0994, material: "3313", dk: 4.1}
+    - {name: B.Cu,      type: copper,  thickness: 0.035}
+  solder_mask: {dk: 3.8, over_substrate_mil: 1.2, over_track_mil: 0.6}   # [IMP]
+  impedance_tolerance_pct: 10                    # [CAP] "±10%"
+
+rules:                                           # values in mm
+  track_width:           {limit: 0.09,  design: 0.127, source: "[CAP] Multilayer 1 oz 0.09/0.09"}
+  copper_clearance:      {limit: 0.09,  design: 0.127, source: "[CAP] Multilayer 1 oz 0.09/0.09"}
+  via_drill:             {limit: 0.15,  design: 0.3,   source: "[CAP] 0.15/0.25; preferably ≥ 0.2; diameter < 0.45 costs extra"}
+  via_diameter:          {limit: 0.25,  design: 0.45,  source: "[CAP] via diameter ≥ drill + 0.1 (0.15 preferred)"}
+  annular_ring_pth:      {limit: 0.15,  design: 0.2,   source: "[CAP] recommended ≥ 0.20, absolute minimum 0.15"}
+  annular_ring_via:      {limit: 0.05,  design: 0.075, source: "[CAP] derived from diameter - drill = 0.1 (not stated explicitly)"}
+  drill_min:             {limit: 0.15,  design: 0.3,   source: "[CAP] Multilayer 0.15 ... 6.3"}
+  hole_to_hole:          {limit: 0.2,   design: 0.25,  source: "[CAP] Via Hole-to-Hole 0.2; Pad Hole-to-Hole 0.45"}
+  hole_to_copper:        {limit: 0.2,   design: 0.23,  source: "[CAP] Via hole to track 0.2; Inner layer via hole to copper 0.2"}
+  copper_to_edge:        {limit: 0.2,   design: 0.4,   source: "[CAP] routed ≥ 0.2, V-cut ≥ 0.4"}
+  solder_mask_web:       {limit: 0.13,  design: 0.13,  source: "[CAP] Min. pad spacing 0.13 (black, white), 1 oz; 0.10 for green"}
+  silk_line:             {limit: 0.15,  design: 0.15,  source: "[CAP] ≥ 0.15"}
+  silk_text_height:      {limit: 1.0,   design: 1.0,   source: "[CAP] 40 mil (1.0 mm)"}
+  pad_to_silk:           {limit: 0.15,  design: 0.15,  source: "[CAP] Pad to silkscreen 0.15"}
+  smd_pad_to_pad:        {limit: 0.15,  design: 0.15,  source: "[CAP] SMD pad to pad, different nets 0.15"}
+  pth_min_recommended:   {limit: 0.5,   design: 0.5,   source: "[CAP] recommended PTH size ≥ 0.5"}
+  slot_width_min:        {limit: 1.0,   design: 1.5,   source: "[CAP] Min. Non-Plated Slots 1.0, tolerance ±0.2"}
+  board_min:             {limit: 3.0,   design: 10.0,  source: "[CAP] FR4 min. 3 × 3 mm"}
+
+impedance:                                       # layer F.Cu over GND
+  hdmi_diff_100: {width_mm: 0.13, gap_mm: 0.20, calculated_ohm: 97.8}      # 2D field solver
+  usb_diff_90:   {width_mm: 0.16, gap_mm: 0.20, calculated_ohm: null}      # estimate, the pair is shorter than 15 mm
+
+# Classes of violations that must never be downgraded in the project settings (names as in KiCad 10)
+mandatory_severities:
+  drc: [clearance, track_width, annular_width, drill_out_of_range, hole_clearance, hole_to_hole,
+        copper_edge_clearance, shorting_items, unconnected_items, tracks_crossing, net_conflict,
+        diff_pair_gap_out_of_range, diff_pair_uncoupled_length_too_long, length_out_of_range,
+        skew_out_of_range, items_not_allowed, starved_thermal, solder_mask_bridge, copper_sliver,
+        zones_intersect, invalid_outline, missing_footprint, extra_footprint, duplicate_footprints,
+        footprint_symbol_mismatch, holes_co_located]
+  erc: [pin_not_connected, pin_not_driven, power_pin_not_driven, pin_to_pin, label_dangling,
+        wire_dangling, no_connect_connected, different_unit_net, multiple_net_names,
+        net_not_bus_member, bus_to_net_conflict]
