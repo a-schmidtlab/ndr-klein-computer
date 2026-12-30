@@ -5,6 +5,7 @@
 Z80:           DIP-40 according to PS0178 fig. 2 (p. 5)
 GW2AR-18_QN88: pin names from the Tang Nano 20K schematic (Sipeed 3923, sheet 1); QN88 pins 1 ... 88, pad 89 = VSS
 74AHCT125_1:   four drivers in one symbol, pins from the SN74AHCT125 datasheet (TSSOP-14)
+TPS25200:      pins from the data sheet SLVSCJ0F, table 4-1 (WSON-6, pad 7 = thermal pad)
 All pins are grouped by function, not by their position on the package.
 """
 import sys
@@ -85,11 +86,19 @@ def ahct125():
                                   "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf", "Description": "4 drivers, TTL inputs, 5 V"}, left, right, 7.62)
 
 
+def tps25200():
+    left = [(6, "IN", "power_in"), None, (4, "EN", "input"), None, (2, "ILIM", "passive")]
+    right = [(1, "OUT", "power_out"), None, (3, "~{FAULT}", "open_collector"), (5, "GND", "power_in"), (7, "EPAD", "power_in")]
+    return box("TPS25200", {"Value": "TPS25200DRVR", "Footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+                            "Datasheet": "https://www.ti.com/lit/ds/symlink/tps25200.pdf", "Description": "Electronic fuse 5 V with current limit and overvoltage clamp"},
+               left, right, 7.62)
+
+
 def main():
     lib = [Sym("kicad_symbol_lib"), [Sym("version"), Sym("20251024")], [Sym("generator"), "symbols_py"], [Sym("generator_version"), "10.0"],
-           z80(), fpga(), ahct125()]
+           z80(), fpga(), ahct125(), tps25200()]
     TARGET.write_text(dump(lib) + "\n", encoding="utf-8")
-    print(f"{TARGET.name}: 3 symbols")
+    print(f"{TARGET.name}: 4 symbols")
 
 
 if __name__ == "__main__":

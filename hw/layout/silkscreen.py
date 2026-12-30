@@ -12,7 +12,7 @@ TEXTS = [   # text, x, y, rotation, height
 ]
 TEST_POINTS = {"TP201": "CLK", "TP202": "RESET", "TP203": "M1", "TP204": "MREQ", "TP205": "IORQ", "TP206": "RD", "TP207": "WR", "TP104": "GND", "TP105": "GND",
               "TP101": "+5V", "TP102": "3V3", "TP103": "1V0"}
-OFFSET = {"TP101": (-2.4, 0), "TP102": (1.9, -1.6)}            # name beside the test point instead of above it
+OFFSET = {"TP101": (-0.3, -1.9), "TP102": (1.9, -1.6)}            # name beside the test point instead of above it
 
 
 def draw(p, branded=False):

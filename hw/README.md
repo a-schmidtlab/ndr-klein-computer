@@ -31,7 +31,7 @@ Open `nkc.kicad_pro` in KiCad to look around. Make changes in the scripts, thoug
 
 | Sheet | Script | What it does | Look out for |
 |---|---|---|---|
-| 1 `power` | [sheet_power.py](gen/sheet_power.py) | 5 V from USB-C, two switching regulators for 3.3 V and 1.0 V | how two resistors set an output voltage |
+| 1 `power` | [sheet_power.py](gen/sheet_power.py) | 5 V from USB-C, an electronic fuse, two switching regulators for 3.3 V and 1.0 V | how two resistors set an output voltage |
 | 2 `cpu` | [sheet_cpu.py](gen/sheet_cpu.py) | the Z80 and the level shifters between its 5 V world and the 3.3 V FPGA | how 16 address lines share 8 FPGA pins |
 | 3 `fpga` | [sheet_fpga.py](gen/sheet_fpga.py) | Gowin GW2AR-18 with flash, 27 MHz oscillator and decoupling | the table `PINS`: every FPGA pin and its net |
 | 4 `usb` | [sheet_usb.py](gen/sheet_usb.py) | FT2232H: loads the FPGA over JTAG and provides a serial port | one chip, two independent channels |
@@ -116,7 +116,7 @@ python3 checks/run_checks.py --mutate
 python3 hw/layout/placement_check.py
 python3 hw/layout/generate_layout.py --use-routing
 
-# 4. Optional, needs ngspice: what happens when a USB cable is plugged in (known problem, see O13 in docs/open-points.md)
+# 4. What happens when a live USB cable is plugged in? (needs the Python package numpy; see O13 in docs/open-points.md)
 python3 checks/usb_hotplug.py
 
 # 5. Look at it: 3D views in out/render
@@ -139,14 +139,15 @@ Good to know:
 | Check | Result |
 |---|---|
 | ERC | 0 errors, 4 warnings (the grounded inputs of U204, intended) |
-| `run_checks.py` | 15 of 15 checks passed, 268 components, 319 nets |
-| `run_checks.py --mutate` | 21 of 21 injected faults found |
-| DRC | 0 errors, 0 unconnected nets, 0 differences from the schematic; 18 warnings about silkscreen |
-| `fabrication.py` | 243 parts with a position, 67 line items |
+| `run_checks.py` | 16 of 16 checks passed, 271 components, 322 nets |
+| `run_checks.py --mutate` | 24 of 24 injected faults found |
+| DRC | 0 errors, 0 unconnected nets, 0 differences from the schematic; 16 warnings about silkscreen |
+| `usb_hotplug.py` | at most 5.68 V on the 5 V rail, 0 of 972 combinations above 6.0 V |
+| `fabrication.py` | 246 parts with a position, 69 line items |
 
 `--mutate` deserves a closer look. It swaps two wires, removes a pull-up or deletes a capacitor, and expects the right rule to complain. A check that never fails proves nothing.
 
-`bom.csv` has 64 line items and `fabrication.py` counts 67, because the assembly list keeps parts with the same order number but different labels apart.
+`bom.csv` has 66 line items and `fabrication.py` counts 69, because the assembly list keeps parts with the same order number but different labels apart.
 
 ## Not in this repository
 

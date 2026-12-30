@@ -1,11 +1,11 @@
-# Passive parts, each checked against the JLCPCB parts stock (python3 hw/gen/catalog.py verify hw/gen/passives.yaml, 29 Dec 2026).
+# Passive parts, each checked against the JLCPCB parts stock (python3 hw/gen/catalog.py verify hw/gen/passives.yaml, 30 Dec 2026).
 - key: R0603 0R
   kind: R
   value: '0'
   size: '0603'
   mpn: 0603WAF0000T5E
   lcsc: C21189
-  stock: 17375102
+  stock: 17006937
   basic: true
   package: '0603'
   temperature: -55…155
@@ -17,7 +17,7 @@
   size: '0603'
   mpn: 0603WAF330JT5E
   lcsc: C23140
-  stock: 3622186
+  stock: 3553951
   basic: true
   package: '0603'
   temperature: -55…155
@@ -29,7 +29,7 @@
   size: '0603'
   mpn: 0603WAF1001T5E
   lcsc: C21190
-  stock: 29092878
+  stock: 30413864
   basic: true
   package: '0603'
   temperature: -55…155
@@ -41,7 +41,7 @@
   size: '0603'
   mpn: 0603WAF4701T5E
   lcsc: C23162
-  stock: 19938092
+  stock: 19594104
   basic: true
   package: '0603'
   temperature: -55…155
@@ -53,7 +53,7 @@
   size: '0603'
   mpn: 0603WAF5101T5E
   lcsc: C23186
-  stock: 11412998
+  stock: 11243917
   basic: true
   package: '0603'
   temperature: -55…155
@@ -65,7 +65,7 @@
   size: '0603'
   mpn: 0603WAF1002T5E
   lcsc: C25804
-  stock: 50998495
+  stock: 49933315
   basic: true
   package: '0603'
   temperature: -55…155
@@ -77,7 +77,7 @@
   size: '0603'
   mpn: 0603WAF1003T5E
   lcsc: C25803
-  stock: 14774096
+  stock: 14463838
   basic: true
   package: '0603'
   temperature: -55…155
@@ -101,7 +101,7 @@
   size: '0603'
   mpn: CL10A105KB8NNNC
   lcsc: C15849
-  stock: 11273883
+  stock: 11252173
   basic: true
   package: '0603'
   temperature: -55…85
@@ -125,7 +125,7 @@
   size: 0805
   mpn: CL21A226MAQNNNE
   lcsc: C45783
-  stock: 3519782
+  stock: 3557655
   basic: true
   package: 0805
   temperature: -55…85
@@ -150,7 +150,7 @@
   mpn: 0603WAF220JT5E
   verified: true
   lcsc: C23345
-  stock: 5434047
+  stock: 5311270
   basic: true
   package: '0603'
   temperature: -55…155
@@ -162,7 +162,7 @@
   mpn: 0603WAF270JT5E
   verified: true
   lcsc: C25190
-  stock: 472281
+  stock: 468790
   basic: false
   package: '0603'
   temperature: -55…155
@@ -174,7 +174,7 @@
   mpn: 0603WAF1200T5E
   verified: true
   lcsc: C22787
-  stock: 2957719
+  stock: 2909070
   basic: true
   package: '0603'
   temperature: -55…155
@@ -186,7 +186,7 @@
   mpn: 0603WAF3300T5E
   verified: true
   lcsc: C23138
-  stock: 3487314
+  stock: 3380547
   basic: true
   package: '0603'
   temperature: -55…155
@@ -198,11 +198,11 @@
   mpn: 0402WGF4990TCE
   verified: true
   lcsc: C4125
-  stock: 448878
+  stock: 448106
   basic: false
   package: '0402'
   temperature: -55…155
-  description: -55℃~+155℃ 62.5mW 499Ω 50V Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS
+  description: -55℃~+155℃ 499Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS
 - key: R0603 2k2
   kind: R
   value: 2.2k
@@ -210,7 +210,7 @@
   mpn: 0603WAF2201T5E
   verified: true
   lcsc: C4190
-  stock: 3826657
+  stock: 3830704
   basic: true
   package: '0603'
   temperature: -55…155
@@ -222,11 +222,35 @@
   mpn: 0603WAF3301T5E
   verified: true
   lcsc: C22978
-  stock: 3837687
+  stock: 3787571
   basic: true
   package: '0603'
   temperature: -55…155
   description: -55℃~+155℃ 100mW 3.3kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+- key: R0603 43k
+  kind: R
+  value: 43k
+  size: '0603'
+  mpn: 0603WAF4302T5E
+  lcsc: C23172
+  stock: 211658
+  basic: false
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 43kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
+- key: R0603 300k
+  kind: R
+  value: 300k
+  size: '0603'
+  mpn: 0603WAF3003T5E
+  lcsc: C23024
+  stock: 554531
+  basic: true
+  package: '0603'
+  temperature: -55…155
+  description: -55℃~+155℃ 100mW 300kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS
+  verified: true
 - key: R0603 12k
   kind: R
   value: 12k
@@ -234,7 +258,7 @@
   mpn: 0603WAF1202T5E
   verified: true
   lcsc: C22790
-  stock: 1269610
+  stock: 1261284
   basic: true
   package: '0603'
   temperature: -55…155
@@ -246,7 +270,7 @@
   mpn: 0603WAF1502T5E
   verified: true
   lcsc: C22809
-  stock: 2581967
+  stock: 2551529
   basic: true
   package: '0603'
   temperature: -55…155
@@ -258,7 +282,7 @@
   mpn: 0603WAF2202T5E
   verified: true
   lcsc: C31850
-  stock: 2615986
+  stock: 2590546
   basic: true
   package: '0603'
   temperature: -55…155
@@ -270,7 +294,7 @@
   mpn: 0603WAF6802T5E
   verified: true
   lcsc: C23231
-  stock: 660625
+  stock: 650551
   basic: true
   package: '0603'
   temperature: -55…155
@@ -294,7 +318,7 @@
   mpn: CL10A475KO8NNNC
   verified: true
   lcsc: C19666
-  stock: 3454040
+  stock: 3447925
   basic: true
   package: '0603'
   temperature: -55…85
@@ -330,7 +354,7 @@
   mpn: BLM18PG121SN1D
   verified: true
   lcsc: C14709
-  stock: 2859166
+  stock: 2718468
   basic: true
   package: '0603'
   temperature: -55…125

@@ -1,6 +1,9 @@
 """Sheet 1 power: 5 V from the USB-C socket, converted to 3.3 V and 1.0 V.
 
 TLV62569 (datasheet section 8.2): L 2.2 µH, output C 22 µF, FB 0.6 V, V = 0.6 V · (1 + R1/R2).
+Input: electronic fuse TPS25200 (data sheet SLVSCJ0F). A USB cable that already carries 5 V makes the input voltage ring up to twice its value when it is
+plugged in. The TPS25200 withstands 20 V there, stays off for about 5 ms and then switches on softly; its output never exceeds 5.55 V. The regulators and
+the amplifier tolerate 6.0 V. EN tolerates only 7 V, so it is connected through 300 kΩ (p. 11). Current limit with 43 kΩ: 2.09 to 2.43 A (equation 1, p. 16).
 Dividers as on the Tang Nano 20K (sheet POWER): 68k/15k → 3.32 V, 10k/15k → 1.00 V.
 """
 from blocks import C, LED, R, TP, flag, chosen, part
@@ -19,8 +22,12 @@ def regulator(b, name, net, r1):
 
 
 def draw(b):
-    chosen(b, "fuse2a", "2 A", {"1": "VBUS", "2": "+5V"}, group="in", fields={"Rail": "+5V"})
-    chosen(b, "tvs", "SMF5.0A", {"K": "+5V", "A": "GND"}, group="in")
+    chosen(b, "tvs", "SMF5.0A", {"K": "VBUS", "A": "GND"}, group="in")
+    chosen(b, "efuse", "TPS25200DRVR", {"IN": "VBUS", "OUT": "+5V", "EN": "EFUSE_EN", "ILIM": "EFUSE_ILIM", "~{FAULT}": "NC", "GND": "GND", "EPAD": "GND"}, group="in", ref="U103",
+           fields={"Rail": "+5V"})
+    C(b, "C0603 1u 50V", "VBUS", "GND", group="in", ref="C109")
+    R(b, "R0603 300k", "VBUS", "EFUSE_EN", group="in", ref="R107")
+    R(b, "R0603 43k", "EFUSE_ILIM", "GND", group="in", ref="R106")
     C(b, "C0805 22u 25V", "+5V", "GND", group="in")
     R(b, "R0603 2k2", "+5V", "LED_5V", group="in")
     LED(b, "LED0603 red", "LED_5V", "GND", group="in")
@@ -30,7 +37,7 @@ def draw(b):
         TP(b, n, group="tp")
     for _ in range(4):
         part(b, "Mechanical:MountingHole", "M3", {}, footprint="MountingHole:MountingHole_3.2mm_M3", in_bom=False, group="tp")
-    for n in ("GND", "VBUS", "+5V"):
+    for n in ("GND", "VBUS"):
         flag(b, n)
-    b.note("Resettable fuse 2 A, at most 80 mΩ: 80 mV drop at 1 A. An NMOS Z80 needs at least 4.75 V (PS0178):\n"
+    b.note("Electronic fuse U103, 2.1 A, at most 99 mΩ: 99 mV drop at 1 A. It keeps voltage spikes from the USB cable away from the board. An NMOS Z80 needs at least 4.75 V (PS0178):\n"
             "use a short USB cable and a supply rated for 2 A or more; on a PC port use a CMOS Z80 only.")

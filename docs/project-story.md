@@ -45,7 +45,7 @@ Designs like this one have become easy to produce, and few of them are ever buil
 
 We looked for evidence elsewhere and found eight AI-assisted designs that exist as real hardware. Seven of them work, from a small processor to a Linux computer. That proves it is possible. It does not give a success rate, because failures are rarely published. And one of the seven, a thermometer that had run for weeks, still had one major and 14 minor faults when an engineer examined it closely.
 
-Then we searched our own board for the faults that others had reported, and found one: plugging in a USB cable that already carries 5 V can push our supply above what the voltage regulators tolerate. Fifteen rule checks, 21 injected faults and a review had all missed it, because nobody had asked.
+Then we searched our own board for the faults that others had reported, and found one: plugging in a USB cable that already carries 5 V can push our supply above what the voltage regulators tolerate. Fifteen rule checks, 21 injected faults and a review had all missed it, because nobody had asked. The board now has an electronic fuse that keeps such spikes out. Whether it does so in reality, only a measurement will tell.
 
 Three lessons for this project:
 

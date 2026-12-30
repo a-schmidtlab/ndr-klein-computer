@@ -47,9 +47,9 @@ Calculated on 30 December 2026 for the smallest order, two boards with all parts
 
 | Item | Amount |
 |---|---|
-| Parts (FPGA 87, USB chip 24) | 150 |
+| Parts (FPGA 87, USB chip 24) | 151 |
 | Setup and solder stencil | 10 |
-| Loading 37 types of parts that are not in the standard stock, 3 each | 111 |
+| Loading 38 types of parts that are not in the standard stock, 3 each | 114 |
 | Soldering by hand, about 110 joints per board | 7 |
 | **Total** | **about 280** |
 
@@ -63,7 +63,7 @@ A script finds rule violations. It does not find everything. This was found by r
 - a sensitive clock line on an unfortunate route,
 - a 5 V supply that was too narrow in one place.
 
-Later still, a [comparison with the published faults of other boards](../do-ai-designs-work.md#we-applied-this-to-our-own-board) brought up a voltage spike that everybody had overlooked.
+Later still, a [comparison with the published faults of other boards](../do-ai-designs-work.md#we-applied-this-to-our-own-board) brought up a voltage spike that everybody had overlooked. It cost one more chip, 42 cents, and a [new check](../../checks/net_rules.py) named "Input protection". On a finished board it might have cost the voltage regulators.
 
 So review is a step of its own, preferably by somebody who did not design the thing. And there remains a list of [open points](../open-points.md) that no simulation can answer.
 

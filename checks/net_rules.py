@@ -196,7 +196,7 @@ EXPECTED_SUPPLY = {  # chip: {pin name or number: net}
     "SN74AHCT138PWR": {"VCC": "+5V", "GND": "GND"}, "SN74HCT245PWR": {"VCC": "+5V", "GND": "GND"}, "SN74HCT273PWR": {"VCC": "+5V", "GND": "GND"},
     "FT2232HL": {"VCCIO": "+3V3", "VREGIN": "+3V3", "VCORE": "FT_1V8", "VREGOUT": "FT_1V8", "GND": "GND", "AGND": "GND", "TEST": "GND"},
     "RP2040": {"IOVDD": "+3V3", "USB_VDD": "+3V3", "ADC_AVDD": "+3V3", "VREG_VIN": "+3V3", "DVDD": "RP_1V1", "VREG_VOUT": "RP_1V1", "GND": "GND", "TESTEN": "GND"},
-    "W25Q64JVSSIQ": {"VCC": "+3V3", "GND": "GND"}, "PAM8302AASCR": {"VDD": "+5V", "GND": "GND"},
+    "TPS25200DRVR": {"IN": "VBUS", "OUT": "+5V", "GND": "GND", "EPAD": "GND"}, "W25Q64JVSSIQ": {"VCC": "+3V3", "GND": "GND"}, "PAM8302AASCR": {"VDD": "+5V", "GND": "GND"},
     "TLV62569DBVR": {"VIN": "+5V", "EN": "+5V", "GND": "GND"}, "TF-01A": {"VDD": "+3V3", "VSS": "GND"}, "27 MHz": {"Vdd": "+3V3", "GND": "GND", "EN": "+3V3"},
     "93LC56BT-I/OT": {"VCC": "+3V3", "GND": "GND"}}
 
@@ -213,6 +213,27 @@ def supply(nl):
                 actual = pin(nl, b, name)
                 if actual != {net}:
                     out.append(f"{b.ref} {name}: {actual}, expected {net}")
+    return out
+
+
+@rule("Input protection")
+def input_protection(nl):
+    """Voltage spikes from the USB cable end at the electronic fuse: nothing sensitive is connected before it, and it is wired as in its data sheet."""
+    fuse, out = single(nl, "TPS25200DRVR"), []
+    allowed = {"TPS25200DRVR", "SMF5.0A", "USBLC6-2SC6", "USB-C power and PC"}
+    for b in nl.on_net("VBUS"):
+        if b.value not in allowed and not (b.is_two_pin and b.ref[0] in "RC"):
+            out.append(f"{b.ref} ({b.value}) is connected before the electronic fuse")
+    if not any(b.value == "SMF5.0A" for b in nl.on_net("VBUS")):
+        out.append("no protection diode at the USB input")
+    en = pulls(nl, pin1(nl, fuse, "EN"))
+    if len(en) != 1 or en[0][1] != "VBUS" or en[0][0] < 3e5:
+        out.append(f"EN tolerates 7 V only and needs at least 300 kΩ to VBUS: {en}")
+    limit = pulls(nl, pin1(nl, fuse, "ILIM"))
+    if len(limit) != 1 or limit[0][1] != "GND" or not 33e3 <= limit[0][0] <= 1.1e6:
+        out.append(f"resistor for the current limit: {limit}")
+    elif (least := 97399 / (limit[0][0] * 1.01 / 1000) ** 1.015 - 30) < 2000:                 # data sheet equation 1, resistor 1 %
+        out.append(f"current limit may act at {least:.0f} mA, the board needs 2000 mA")
     return out
 
 

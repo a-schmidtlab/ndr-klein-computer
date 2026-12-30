@@ -74,7 +74,7 @@ for x, y, f in ((475, 180, RED), (508, 330, GREEN), (541, 415, BLUE)):
     line([(x, y), (x, 636)], f, 3)
 box(320, 800, 230, 62, "Pin header 2 × 20", ["for your experiments"], "#e5f3e3", GREEN)
 line([(435, 744), (435, 796)], GREY, 2, True, True)
-box(60, 640, 220, 160, "Power supply", ["5 V from USB-C, fuse", "3.3 V converter (TLV62569)", "1.0 V converter (TLV62569)", "power LED", "test points"])
+box(60, 640, 220, 160, "Power supply", ["5 V from USB-C, e-fuse", "3.3 V converter (TLV62569)", "1.0 V converter (TLV62569)", "power LED", "test points"])
 
 # ---- FPGA --------------------------------------------------------------------
 box(880, 110, 390, 750, "FPGA GW2AR-18 (as on Tang Nano 20K)", ["pin assignment from avg67 (Z80_SOC.cst)"], FF, BLUE)
