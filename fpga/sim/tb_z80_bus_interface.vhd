@@ -138,7 +138,7 @@ begin
   end process;
 
   process begin
-    wait for 60 ms;
+    wait for 10 ms;          -- the test program needs at most 2.7 ms
     report "FAILED: no answer from the test program" severity error; finish(2);
   end process;
 end architecture;

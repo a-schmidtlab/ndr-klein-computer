@@ -26,7 +26,8 @@ build() {   # $1 = work folder, $2 = source file of the interface
   [ -x "$1/tb" ] || { printf '#!/bin/sh\nexec ghdl -r %s tb_z80_bus_interface "$@"\n' "$O" > "$1/tb"; chmod +x "$1/tb"; }
 }
 run() {     # $1 = folder, $2 = Z80 type, $3 = speed step, $4 = timing case, $5 = longest wait, $6 = output file, $7 = shifter delay in ns
-  timeout 100 "$1/tb" -gCPU_TYPE=$2 -gSPEED=$3 -gTIMING=$4 -gWAIT_MAX=$5 -gSHIFTER_NS=${7:-10} -gROM_FILE="$B/rom.txt" --ieee-asserts=disable-at-0 > "$6" 2>&1 || true
+  # The time limit only stops a simulator that hangs. It must be generous: a slow PC must not change the result.
+  timeout 600 "$1/tb" -gCPU_TYPE=$2 -gSPEED=$3 -gTIMING=$4 -gWAIT_MAX=$5 -gSHIFTER_NS=${7:-10} -gROM_FILE="$B/rom.txt" --ieee-asserts=disable-at-0 > "$6" 2>&1 || [ $? -ne 124 ] || echo "NO RESULT: stopped after 600 s" >> "$6"
 }
 short() { grep -hE 'PASSED|FAILED' "$@" | sed 's/.*note): //; s/.*error): //'; }
 
@@ -75,10 +76,14 @@ EOT
   survived=0
   for q in "$B"/mutant_*.vhd; do
     n=$(basename "$q" .vhd)
-    if grep -qE 'FAILED|failure' "$B"/caught_${n}_*.txt; then echo "caught:   ${n#mutant_}"; else echo "SURVIVED: ${n#mutant_}"; survived=1; fi
+    if grep -qE 'FAILED|failure' "$B"/caught_${n}_*.txt; then echo "caught:   ${n#mutant_}"
+    elif [ "$(grep -lE 'note\): PASSED' "$B"/caught_${n}_*.txt | wc -l)" -ne 4 ]; then echo "NO RESULT: ${n#mutant_} (a run did not finish, see $B/caught_${n}_*.txt)"; survived=1
+    else echo "SURVIVED: ${n#mutant_}"; survived=1; fi
   done
   # Memory wait of up to 2000 ns instead of 1000 ns: the clock then stops too long for NMOS types, and this must be noticed.
-  if grep -q 'Clock stopped for more than 2000 ns' "$B/caught_waiting.txt"; then echo "caught:   wait time too long"; else echo "SURVIVED: wait time too long"; survived=1; fi
+  if grep -q 'Clock stopped for more than 2000 ns' "$B/caught_waiting.txt"; then echo "caught:   wait time too long"
+  elif ! grep -qE 'PASSED|FAILED' "$B/caught_waiting.txt"; then echo "NO RESULT: wait time too long"; survived=1
+  else echo "SURVIVED: wait time too long"; survived=1; fi
   [ $survived -eq 0 ] && echo "All 17 faults were caught" ;;
 wave)
   build "$B/good" fpga/rtl/z80_bus_interface.vhd
