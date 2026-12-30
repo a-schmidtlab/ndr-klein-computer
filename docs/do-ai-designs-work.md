@@ -91,14 +91,16 @@ A claim you cannot check is not worth much. So we took the published faults of t
 | Output-enable pin of the level shifter 74AHCT125 wired wrongly (named as a typical risk in [4]) | not present: all four are connected to ground |
 | Back-feed through the USB protection chip [8] | not present as far as we can see: at the main socket, the chip that pulls the data line up is supplied by the same cable, and the SERVICE socket supplies nothing |
 | Weak drive of a transistor switch [8] | does not apply, there is no such switch |
-| Capacitors that lose capacitance under voltage [8] | **not yet checked**, now [open point O14](open-points.md) |
+| Capacitors that lose capacitance under voltage [8] | **found, then fixed in the design.** The 10 µF capacitors at the inputs of both voltage regulators keep only 2.8 µF at 5 V; the data sheet calls 4.7 µF sufficient for most applications |
 | Voltage spike when plugging in USB [8] | **found, then fixed in the design.** In 160 of 486 simulated combinations the 5 V rail exceeded the 6.0 V that the voltage regulators tolerate |
 
-The last line is a real finding, and it was made while writing this page. Our design had passed 15 rule checks, 21 injected faults and a review. None of them had asked this question. The spike needs a cable that already carries 5 V when it is plugged in, for example from an old USB-A charger. You can repeat the calculation with [checks/usb_hotplug.py](../checks/usb_hotplug.py), option `--old`.
+The last two lines are real findings, made because of this page. The capacitors first: the manufacturer publishes [curves](https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do) that show a loss of 72 % at 5 V for this type. The board would probably have run, but with more ripple on its supply than intended. Larger capacitors, a type already used elsewhere on the board, keep 10.7 µF.
+
+The voltage spike is more serious. Our design had passed 15 rule checks, 21 injected faults and a review. None of them had asked this question. The spike needs a cable that already carries 5 V when it is plugged in, for example from an old USB-A charger. You can repeat the calculation with [checks/usb_hotplug.py](../checks/usb_hotplug.py), option `--old`.
 
 We replaced the simple fuse at the USB socket by an electronic one, the TPS25200. It is made for exactly this case: it stays off while the plug goes in, switches on softly, and limits its output voltage. In the simulation the rail now stays below 5.7 V. A new rule and three new injected faults make sure that nobody undoes this by accident. But the repair, too, exists only on paper so far; [open point O13](open-points.md) says what has to be measured.
 
-That is one more data point for the question in the title. Before anything was built, the design contained at least one weakness that its author, an AI, had not noticed.
+That is one more data point for the question in the title. Before anything was built, the design contained at least two weaknesses that its author, an AI, had not noticed.
 
 By the scale above, **this project is at level 2**. The bus interface and the computer pass their simulations, the board passes its rule checks. Nothing more has been shown.
 

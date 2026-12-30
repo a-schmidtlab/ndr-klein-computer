@@ -74,13 +74,18 @@ def pullup_to(nl, net, target):
     b.pins[p] = target
 
 
+def small_capacitor(nl, ref):
+    b = nl.components[ref]
+    b.value, b.fields["MPN"] = "10u", "CL10A106KP8NNNC"
+
+
 MUTATIONS = [
     ("address lines swapped at the shifter", "Addresses", lambda n: swap(n, "74LVC245APW", "3", "4")),
     ("data lines swapped at the Z80", "Data", lambda n: swap(n, "Z80", "14", "15")),
     ("data shifter the wrong way round", "Data", lambda n: move_pin(n, "SN74LVC8T245PWR", "2", "+3V3")),
     ("data shifter at 5 V, NMOS level is not enough", "Data", lambda n: move_pin(n, "SN74LVC8T245PWR", "23", "+5V")),
     ("outputs swapped on the pin header", "Connectors", lambda n: swap(n, "I/O header", "21", "23")),
-    ("only 22 µF at the 1.0 V regulator", "Decoupling", lambda n: move_pin(n, "22u", "1", "GND", 3)),
+    ("only 22 µF at the 1.0 V regulator", "Decoupling", lambda n: move_pin(n, "22u", "1", "GND", 4)),
     ("FPGA pins 30 and 31 swapped", "FPGA pins", lambda n: swap(n, "GW2AR-LV18QN88C8/I7", "30", "31")),
     ("pull-up missing on an enable", "Idle levels", lambda n: move_pin(n, "4x10k", "1", "+3V3")),
     ("pull-down on reset 10k instead of 2k2", "Idle levels", lambda n: set_value(n, "F_RESET_N", "R", "10k")),
@@ -92,6 +97,8 @@ MUTATIONS = [
     ("enable pin directly on the USB voltage", "Input protection", lambda n: move_pin(n, "TPS25200DRVR", "4", "VBUS")),
     ("current limit too low", "Input protection", lambda n: set_value(n, "EFUSE_ILIM", "R", "80.6k")),
     ("decoupling missing", "Decoupling", lambda n: [move_pin(n, "100n", "1", "GND", i) for i in range(20)]),
+    ("small capacitor at a regulator input", "Capacitance under voltage", lambda n: small_capacitor(n, "C102")),
+    ("small capacitor at the 3.3 V output", "Capacitance under voltage", lambda n: small_capacitor(n, "C104")),
     ("5 V pull-up on an FPGA pin", "Levels", lambda n: pullup_to(n, "KB_DAT", "+5V")),
     ("connector without ground", "Connectors", lambda n: move_pin(n, "PS/2 spare", "4", "NOWHERE")),
     ("HDMI pair with wrong polarity", "HDMI", lambda n: swap(n, "HDMI-019S", "1", "3")),

@@ -252,6 +252,30 @@ def decoupling(nl):
     return out
 
 
+# Part of the capacitance that is left at a DC voltage, 25 °C. Read from the curves "DC Bias" of the manufacturer, product.samsungsem.com/mlcc, 30 Dec 2026
+LEFT = {"CL21A226MAQNNNE": {"+1V0": 0.989, "+3V3": 0.677, "+5V": 0.487},           # 22 µF 25 V 0805
+        "CL10A106KP8NNNC": {"+3V3": 0.443, "+5V": 0.283},                           # 10 µF 10 V 0603
+        "CL10A475KO8NNNC": {"+1V0": 0.960, "+3V3": 0.696, "+5V": 0.501},            # 4.7 µF 16 V 0603
+        "CL10A105KB8NNNC": {"+3V3": 0.816, "+5V": 0.656}}                           # 1 µF 50 V 0603
+
+
+@rule("Capacitance under voltage")
+def capacitance(nl):
+    """TLV62569: 4.7 µF at the input is sufficient for most applications; at the output 22 µF (3.3 V) and 2 × 22 µF (1.0 V), of which half may be lost (data sheet table 4 and p. 10)."""
+    def left(b, net):                                        # worst case: 20 % tolerance, 3.5 % for up to 60 °C
+        return si_value(b.value) * LEFT.get(b.fields.get("MPN"), {}).get(net, 0) * 0.8 * 0.965
+    large = {n: [left(b, n) for b, _ in nl.capacitors(n, "GND")] for n in ("+5V", "+3V3", "+1V0")}
+    out = []
+    k = sum(c >= 4.7e-6 for c in large["+5V"])
+    if k < 3:
+        out.append(f"+5V: {k} capacitors keep 4.7 µF, needed are 3 (USB input and both regulators)")
+    for n, need in (("+3V3", 11e-6), ("+1V0", 22e-6)):
+        c = sum(c for c in large[n] if c > 5e-6)             # only the large ones, they are placed at the regulator
+        if c < need:
+            out.append(f"{n}: {c * 1e6:.1f} µF left at the regulator, needed are {need * 1e6:.0f} µF")
+    return out
+
+
 @rule("Levels")
 def levels(nl):
     """No 3.3 V chip sees a 5 V output or a pull-up to 5 V. Exceptions: the 5 V tolerant LVC245 inputs, dividers."""

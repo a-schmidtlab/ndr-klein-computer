@@ -13,7 +13,7 @@ What we do not know yet. Numbers that are missing have been solved.
 | O11 | Dimension drawings of a few connectors are missing. The pads of the HDMI socket are 1.6 mm long instead of 2.6 mm. | Compare before ordering |
 | O12 | Does the manufacturer solder the metal tabs of the sockets? | Ask, otherwise solder by hand |
 | O13 | Plugging in a USB cable that already carries 5 V makes the voltage ring up to nearly 8 V. The electronic fuse U103 keeps this away from the board: in [simulation](../checks/usb_hotplug.py) the 5 V rail stays below 5.7 V, and 6.0 V are allowed. But its reaction time is stated only as a typical value, and for a short circuit only. Up to twice that time all is well; at three times, 4 of 972 combinations slightly exceed the limit. | Measure with an oscilloscope on the first board: plug in and wiggle a USB-A-to-C cable on a live charger |
-| O14 | Ceramic capacitors lose capacitance under voltage. Is enough left at the regulators? | Compare the manufacturer's curves with the data sheet of the TLV62569 |
+| O15 | Plugging in a USB keyboard while the computer is running charges the capacitors in the keyboard. A rough simulation shows the 5 V rail dropping to 4.8 V (keyboard with 1 µF) or 4.2 V (10 µF) for some microseconds. An NMOS Z80 needs 4.75 V. | Plug in the keyboard before switching on. Measure on the first board; if necessary add a larger capacitor at the keyboard socket |
 
 ## Next steps
 

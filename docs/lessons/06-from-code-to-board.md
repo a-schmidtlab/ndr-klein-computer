@@ -47,7 +47,7 @@ Calculated on 30 December 2026 for the smallest order, two boards with all parts
 
 | Item | Amount |
 |---|---|
-| Parts (FPGA 87, USB chip 24) | 151 |
+| Parts (FPGA 87, USB chip 24) | 152 |
 | Setup and solder stencil | 10 |
 | Loading 38 types of parts that are not in the standard stock, 3 each | 114 |
 | Soldering by hand, about 110 joints per board | 7 |
@@ -63,7 +63,12 @@ A script finds rule violations. It does not find everything. This was found by r
 - a sensitive clock line on an unfortunate route,
 - a 5 V supply that was too narrow in one place.
 
-Later still, a [comparison with the published faults of other boards](../do-ai-designs-work.md#we-applied-this-to-our-own-board) brought up a voltage spike that everybody had overlooked. It cost one more chip, 42 cents, and a [new check](../../checks/net_rules.py) named "Input protection". On a finished board it might have cost the voltage regulators.
+Later still, a [comparison with the published faults of other boards](../do-ai-designs-work.md#we-applied-this-to-our-own-board) brought up two things that everybody had overlooked:
+
+- **A voltage spike when plugging in USB.** The remedy is one more chip for 42 cents. On a finished board the spike might have cost the voltage regulators.
+- **Capacitors that are smaller than their label.** A ceramic capacitor of 10 µF in the small size 0603 has only 2.8 µF left when 5 V are applied. The value on the label is measured without voltage. A larger one of 22 µF in size 0805 keeps 10.7 µF.
+
+Both now have a check of their own in [net_rules.py](../../checks/net_rules.py).
 
 So review is a step of its own, preferably by somebody who did not design the thing. And there remains a list of [open points](../open-points.md) that no simulation can answer.
 

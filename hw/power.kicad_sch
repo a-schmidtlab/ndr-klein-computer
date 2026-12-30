@@ -3768,21 +3768,21 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "22u"
 			(at 121.412 93.98 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 118.11 92.71 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C19702.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C45783.html"
 			(at 118.11 92.71 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3796,14 +3796,14 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C45783"
 			(at 118.11 92.71 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A106KP8NNNC"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 118.11 92.71 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5193,21 +5193,21 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "22u"
 			(at 121.412 154.94 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 118.11 153.67 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C19702.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C45783.html"
 			(at 118.11 153.67 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5221,14 +5221,14 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C45783"
 			(at 118.11 153.67 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A106KP8NNNC"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 118.11 153.67 0)
 			(effects
 				(font (size 1.27 1.27))

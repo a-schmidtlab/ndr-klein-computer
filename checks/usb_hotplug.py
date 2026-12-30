@@ -32,7 +32,8 @@ SOURCE = (5.0, 5.25, 5.5)                      # V, voltage on the cable
 CABLE_UH = (0.5, 1, 2)                         # assumption: 0.5 to 1 uH per metre
 CABLE_OHM = (0.05, 0.1, 0.2)                   # assumption: both wires and the contacts
 FUSE_OHM = (0.02, 0.05, 0.08)                  # fuse of the first version, at most 0.08
-REMAINING = (0.4, 0.6, 1.0)                    # assumption: ceramic capacitors lose capacitance under voltage; this part is left
+REMAINING = (0.4, 0.6, 1.0)                    # assumption for the first version: this part of the capacitance is left under voltage
+LEFT = (0.3, 0.45, 1.0)                        # new version: worst case, typical value from the manufacturer's curves (see checks/net_rules.py), no loss
 CLAMP = (6.4, 7.0)                             # V, breakdown voltage of the protection diode D101 (SMF5.0A)
 
 
@@ -76,7 +77,7 @@ def model(on, v, uh, r_cable, k, clamp, v0, r_on=0.06, delay=3.5e-6, limit=2.43,
     v0: voltage on both sides at the start. Pessimistic: no load, no series resistance in the capacitors, the capacitors behind F501 and F701 left out,
     and the shutdown of U103 above 7.6 V at its input ignored."""
     import numpy as np
-    c_in, c_out = 1e-6 * k, (63e-6 * k + 1.4e-6)                      # C109; C101 C102 C105 C202 C616 C617 and the 100 nF capacitors
+    c_in, c_out = 1e-6 * k, (87e-6 * k + 1.4e-6)                      # C109; C101 C102 C105 C202 C616 C617 and the 100 nF capacitors
     i, a, b = np.zeros_like(v), v0.copy(), v0.copy()                  # current in the cable, voltage before and behind U103
     peak_a, peak_b, tripped = a.copy(), b.copy(), np.full_like(v, np.inf)
     for step in range(int(duration / dt)):
@@ -96,17 +97,17 @@ def new_board():
     import numpy as np
     # Test the test first: without U103 the model must reach the peak that can be calculated by hand (cable + U103 + capacitor in series)
     one = lambda x: np.array([float(x)])
-    c, r = 63e-6 * 0.6 + 1.4e-6, 0.16
+    c, r = 87e-6 * 0.45 + 1.4e-6, 0.16
     d = r / 2 * math.sqrt(c / 1e-6)
     by_hand = 5 * (1 + math.exp(-math.pi * d / math.sqrt(1 - d * d)))
-    simulated = model(True, one(5), one(1), one(0.1), one(0.6), one(99), one(0), protected=False)[1][0]
+    simulated = model(True, one(5), one(1), one(0.1), one(0.45), one(99), one(0), protected=False)[1][0]
     print(f"Self-test, U103 without its protective functions: {by_hand:.2f} V by hand, {simulated:.2f} V simulated")
     if abs(by_hand - simulated) > 0.05:
         return 2
-    cases = np.array(list(itertools.product(SOURCE, CABLE_UH, CABLE_OHM, REMAINING, CLAMP))).T
+    cases = np.array(list(itertools.product(SOURCE, CABLE_UH, CABLE_OHM, LEFT, CLAMP))).T
     before, _ = model(False, *cases, np.zeros(cases.shape[1]))
     print(f"1. Plugging in, {cases.shape[1]} combinations: up to {before.max():.1f} V before U103 (20 V allowed), the 5 V rail is still off")
-    cases = np.array(list(itertools.product(SOURCE, CABLE_UH, CABLE_OHM, REMAINING, CLAMP, (2.4, 3.0, 3.5, 4.0, 4.5, 5.0)))).T
+    cases = np.array(list(itertools.product(SOURCE, CABLE_UH, CABLE_OHM, LEFT, CLAMP, (2.4, 3.0, 3.5, 4.0, 4.5, 5.0)))).T
     before, behind = model(True, *cases)
     _, unprotected = model(True, *cases, protected=False)
     bad = int((behind > LIMIT).sum())

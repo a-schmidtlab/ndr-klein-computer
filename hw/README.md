@@ -139,8 +139,8 @@ Good to know:
 | Check | Result |
 |---|---|
 | ERC | 0 errors, 4 warnings (the grounded inputs of U204, intended) |
-| `run_checks.py` | 16 of 16 checks passed, 271 components, 322 nets |
-| `run_checks.py --mutate` | 24 of 24 injected faults found |
+| `run_checks.py` | 17 of 17 checks passed, 271 components, 322 nets |
+| `run_checks.py --mutate` | 26 of 26 injected faults found |
 | DRC | 0 errors, 0 unconnected nets, 0 differences from the schematic; 16 warnings about silkscreen |
 | `usb_hotplug.py` | at most 5.68 V on the 5 V rail, 0 of 972 combinations above 6.0 V |
 | `fabrication.py` | 246 parts with a position, 69 line items |

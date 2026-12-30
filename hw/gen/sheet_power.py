@@ -4,6 +4,8 @@ TLV62569 (datasheet section 8.2): L 2.2 µH, output C 22 µF, FB 0.6 V, V = 0.6 
 Input: electronic fuse TPS25200 (data sheet SLVSCJ0F). A USB cable that already carries 5 V makes the input voltage ring up to twice its value when it is
 plugged in. The TPS25200 withstands 20 V there, stays off for about 5 ms and then switches on softly; its output never exceeds 5.55 V. The regulators and
 the amplifier tolerate 6.0 V. EN tolerates only 7 V, so it is connected through 300 kΩ (p. 11). Current limit with 43 kΩ: 2.09 to 2.43 A (equation 1, p. 16).
+Ceramic capacitors lose capacitance under voltage. For the input of the regulator, 4.7 µF are sufficient in most applications (p. 10); it tolerates a loss of 50 % at its output (table 4);
+the rule "Capacitance under voltage" in checks/net_rules.py calculates what is left.
 Dividers as on the Tang Nano 20K (sheet POWER): 68k/15k → 3.32 V, 10k/15k → 1.00 V.
 """
 from blocks import C, LED, R, TP, flag, chosen, part
@@ -14,7 +16,7 @@ def regulator(b, name, net, r1):
     chosen(b, "inductor", "2.2 µH", {"1": f"SW_{name}", "2": net}, group=name, fields={"Rail": net})
     R(b, r1, net, f"FB_{name}", group=name)
     R(b, "R0603 15k", f"FB_{name}", "GND", group=name)
-    C(b, "C0603 10u 10V", "+5V", "GND", group=name)
+    C(b, "C0805 22u 25V", "+5V", "GND", group=name)             # 10.7 µF left at 5 V; a 10 µF capacitor in size 0603 would keep only 2.8 µF
     C(b, "C0402 100n 16V", "+5V", "GND", group=name)
     for _ in range(2 if name == "1V0" else 1):                 # table 4: below 1.2 V, 2.2 µH is approved with 2 × 22 µF
         C(b, "C0805 22u 25V", net, "GND", group=name)
